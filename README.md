@@ -1,1 +1,2 @@
 # EU-Reporting
+Reporting for sustainability in the EU -  a database acting as a baseline for Snowkap's reporting module. The countries and national jurisdictions are selected based on the priority for Snowkap, and thus the scope limit.
