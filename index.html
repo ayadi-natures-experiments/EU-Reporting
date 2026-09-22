@@ -107,6 +107,7 @@
 
   .fw-node{max-width:250px;font-size:11.5px;line-height:1.3;padding:7px 9px 7px 10px;border-radius:2px;background:var(--paper);cursor:pointer;transition:opacity .15s, box-shadow .15s;border:1.4px solid var(--line);border-left-width:4px;position:relative;}
   .fw-node b{display:block;font-size:11.5px;color:var(--text);}
+  .kglyph{display:inline-block;width:12px;margin-right:5px;font-size:10px;line-height:1;opacity:.85;vertical-align:middle;}
   .fw-node .fw-code{font-family:var(--mono);font-size:9.5px;color:var(--muted);}
   .fw-node.dim{opacity:.22;}
   .fw-node.hi{background:var(--surface);box-shadow:0 0 0 1px currentColor inset;}
@@ -131,6 +132,17 @@
   .bdg{font-family:var(--mono);font-size:9px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:1px 6px;border-radius:8px;border:1px solid currentColor;line-height:1.5;}
   .bdg.sub{background:currentColor;} .bdg.sub span{color:var(--surface);}
   .bdg.ap-in{color:var(--ok-green);} .bdg.ap-likely{color:#1F7A5C;border-style:dashed;} .bdg.ap-cond{color:var(--amber-ink);} .bdg.ap-out{color:var(--out);} .bdg.ap-vol{color:var(--muted);}
+  /* the verdict is useless without its reason — show it on hover and on focus */
+  .bdg[data-why]{position:relative;overflow:visible;cursor:help;}
+  .bdg[data-why]:hover::after,.bdg[data-why]:focus::after{
+    content:attr(data-why);position:absolute;left:-2px;top:calc(100% + 7px);z-index:60;
+    width:max-content;max-width:300px;white-space:normal;text-align:left;
+    background:var(--ink);color:var(--on-ink);font-family:var(--sans);font-size:11px;
+    font-weight:400;line-height:1.45;letter-spacing:0;padding:8px 10px;border-radius:3px;
+    box-shadow:0 5px 16px rgba(11,31,51,.28);pointer-events:none;}
+  .bdg[data-why]:hover::before,.bdg[data-why]:focus::before{
+    content:"";position:absolute;left:8px;top:calc(100% + 2px);z-index:61;
+    border:5px solid transparent;border-bottom-color:var(--ink);pointer-events:none;}
   .fw-node.is-out{opacity:.45;}
   .fw-node.is-out.hi{opacity:1;}
 
@@ -264,6 +276,7 @@
       <span><span class="lstyle dot"></span>Voluntary</span>
     </div>
     <div class="grp"><b>Level</b><span><span class="bdg sub" style="color:var(--muted)"><span>region</span></span> filed with a sub-national body</span></div>
+    <div class="grp"><b>Kind</b><span><span class="kglyph">■</span>law &nbsp;<span class="kglyph">○</span>standard &nbsp;<span class="kglyph">◑</span>code (comply-or-explain) &nbsp;<span class="kglyph">△</span>scheme &mdash; what an instrument <i>is</i>, as against whether it <i>binds</i></span></div>
   </div>
   <div class="legend">
     <div class="grp"><b>Scope relation</b> — select a module or instrument; the badge on each line compares that instrument with the module the line lands on</div>
@@ -1763,6 +1776,7 @@ const BACKLOG = [
   {stage:1, item:"es_baleares", what:"Balearic carbon-footprint register: confirm the 50-employee / €10m threshold, the registration deadline and whether it reaches undertakings merely operating in the islands", why:"States a concrete corporate duty with numbers a user would act on", status:"done 21 Sep 2026"},
   {stage:1, item:"at_wrg", what:"Austrian water-rights consents: confirm which consents carry a measurement or reporting duty and to whom", why:"Sub-national duty, currently described only as 'any holder of a consent'", status:"queued"},
   {stage:1, item:"pl_oplaty", what:"Polish environmental fees: confirm the PLN 800 non-payment threshold and that the statement remains due below it", why:"A specific numeric claim that determines whether a filing is needed", status:"queued"},
+  {stage:2, item:"instrument structures (remaining 11)", what:"Break out the remaining single-node instrument axes into their constituent articles, as done for EUDR, Battery, REACH, CBAM, EED, SFDR and the Taxonomy: EU ETS (monitoring plan, annual report, verification, surrender), IED (permit and BAT conclusions, ELVs, baseline report, monitoring), IEPR (releases, transfers, resource use), PPWR (recyclability, recycled content, labelling, reuse, EPR), CRR Pillar 3 (templates 1-5), Benchmark Regulation (CTB, PAB, methodology), Pay Transparency (pre-employment, pay-gap reporting, joint assessment), Whistleblower (internal channels, external channels, protection), CSRD (statement, assurance, digital tagging), EU Climate Law (targets, trajectories), SBTi (near-term, net-zero, Scope 1-2, Scope 3, FLAG, BVCM)", why:"A single node gives the user nothing to compare against; the articles are the structure a reporter actually works to", status:"queued"},
   {stage:2, item:"es_prtr", what:"PRTR-España: confirm RD 508/2007 Annex I activities and the reporting deadline", why:"Threshold is by activity annex, not size", status:"queued"},
   {stage:2, item:"es_aguas", what:"Ley de Aguas concessions and discharge authorisations: confirm who must report and how often", why:"Currently described only as 'concession holders'", status:"queued"},
   {stage:2, item:"it_tua", what:"D.Lgs. 152/2006 Annex VIII (AIA) and the PRTR declaration due 30 April", why:"Deadline and annex scope both act-upon-able", status:"queued"},
@@ -1773,6 +1787,71 @@ const BACKLOG = [
   {stage:3, item:"nl_natuur", what:"Natura 2000 nitrogen: confirm the current permitting position, which has been politically volatile", why:"Most volatile item in the set", status:"queued"},
   {stage:4, item:"NACE division tags", what:"35 national instruments carry division tags marked reasoned-national; 14 of the 16 sub-national instruments carry division tags and NONE is verified", why:"A tag can only under-prompt, never exclude, so this ranks below any threshold work", status:"queued"}
 ];
+
+
+// ======================================================================
+// KIND — what an instrument IS, as opposed to whether it binds.
+// This is deliberately independent of `status` (mandatory / pending /
+// voluntary): the German Corporate Governance Code is a CODE whose
+// application is mandatory under §289f HGB; VSME is a STANDARD that is
+// voluntary; the CSDDD is a LAW that is still pending. Collapsing the two
+// dimensions would destroy real information, so both are kept and shown.
+//
+//  law      binding instrument — regulation, directive, national act, ordinance
+//  standard published reporting standard with its own module structure
+//  code     comply-or-explain governance code
+//  scheme   voluntary target-setting or certification scheme
+// ======================================================================
+const KIND_DEF = {
+  law:      {label:"Law",      glyph:"\u25A0", note:"Binding instrument: regulation, directive, national act or ordinance."},
+  standard: {label:"Standard", glyph:"\u25CB", note:"Published reporting standard with its own module structure."},
+  code:     {label:"Code",     glyph:"\u25D1", note:"Comply-or-explain governance code."},
+  scheme:   {label:"Scheme",   glyph:"\u25B3", note:"Voluntary target-setting or certification scheme."}
+};
+
+// Explicit assignments. Anything not listed is a law — the default is the
+// large majority and assigning it explicitly would add 96 lines of noise.
+const KIND_OF = {
+  // reporting standards with a published module structure
+  gri305:"standard", issbs2:"standard", vsme:"standard", cdp:"standard", tnfd:"standard",
+  // comply-or-explain governance codes
+  dcgk:"code", ugb:"code", six:"code", fr_afepmedef:"code", es_cnmv:"code",
+  it_cg:"code", pl_gpw:"code", nl_cgcode:"code",
+  // voluntary target-setting / certification schemes
+  sbti:"scheme", it_benefit:"scheme", nl_imvo:"scheme"
+};
+const kindOf = id => KIND_OF[id] || "law";
+
+// ======================================================================
+// LEGAL FORM — how each axis is correctly named in law. Grouping a
+// delegated regulation, a directive, a questionnaire and a set of
+// recommendations under one heading is what caused the confusion this
+// replaces. Order runs from hardest law to softest.
+// ======================================================================
+const LEGAL_GROUPS = [
+  {key:"delegated", label:"EU delegated regulations — technical reporting standards",
+   note:"Adopted by the Commission under a parent directive; directly applicable.",
+   members:["esrs","vsme"]},
+  {key:"regulation", label:"EU regulations — directly applicable, no transposition",
+   note:"Binding in their entirety in every Member State from the date they apply.",
+   members:["taxonomy","sfdr","cbam","eudr","battery","reach","ppwr","iepr","crrpillar3","benchreg","climatelaw"]},
+  {key:"directive", label:"EU directives — binding via national transposition",
+   note:"Bind Member States as to the result; the operative text for a reporter is the national implementing law.",
+   members:["csrd","csddd","eed","ets","ied","paytransparency","whistleblower"]},
+  {key:"intl", label:"International reporting standards — voluntary unless adopted in law",
+   note:"Issued by standard setters, not legislators. Binding only where a jurisdiction adopts them.",
+   members:["gri","issb"]},
+  {key:"framework", label:"Frameworks and recommendations — non-binding",
+   note:"Recommended disclosures and guidance. No legal force of their own.",
+   members:["tcfd","tnfd","oecd"]},
+  {key:"platform", label:"Disclosure platforms and questionnaires",
+   note:"Private reporting channels. Obligation arises from contract or investor demand, not statute.",
+   members:["cdp"]},
+  {key:"scheme", label:"Target-setting and certification schemes",
+   note:"Voluntary commitments validated by a third party.",
+   members:["sbti"]}
+];
+const legalGroupOf = axisId => (LEGAL_GROUPS.find(g => g.members.includes(axisId)) || {key:"other"}).key;
 
 // NACE division hints, generated — one entry per instrument.
 // divs: NACE Rev. 2.1 divisions the instrument's own scope text reaches.
@@ -3259,6 +3338,98 @@ const SPINE_ORDER = ["esrs","gri","issb","vsme","csddd","tcfd","tnfd","cdp","oec
 
 
 // ======================================================================
+// Instrument axes with their OWN published structure.
+//
+// These were previously single nodes on the reasoning that they had "no
+// published module structure". That was wrong: each of these instruments
+// is organised into named obligations by its own articles and annexes,
+// and those divisions are what a reporter actually works to.
+//
+// Each module below is a specific obligation with its article or annex
+// reference in the title. The ESRS bridge on each is a reasoned reading,
+// marked as such — no official mapping exists for any of these.
+// ======================================================================
+(function(){
+  const S = (id, label, full, bridge, url, mods) => {
+    SPINES[id] = {label, full, bridge, bridgeUrl:url, self:[id], modules:mods};
+    if(!SPINE_ORDER.includes(id)) SPINE_ORDER.push(id);
+  };
+  const m = (id, code, name, pillar, esrs, note) =>
+    ({id, code, name, pillar, esrs, v:"reasoned",
+      n:note + " ESRS bridge is a reasoned reading of the obligation against the module; no official mapping exists."});
+
+  S("eudr", "EUDR obligations", "Regulation (EU) 2023/1115 on deforestation-free products.",
+    "Organised by the due-diligence obligations in Arts. 3-12 and the commodity scope in Annex I.",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32023R1115", [
+    m("eudr_scope","Art. 2","Relevant commodities and products","Scope",["e4"],"Art. 2(1) lists cattle, cocoa, coffee, oil palm, rubber, soya and wood; Annex I fixes the product scope by CN code."),
+    m("eudr_info","Art. 9","Information requirements incl. geolocation","Due diligence",["e4","s3"],"Art. 9 requires geolocation coordinates of every plot, plus supplier and quantity data, kept for five years."),
+    m("eudr_risk","Art. 10","Risk assessment","Due diligence",["e4","s3","esrs2"],"Art. 10 requires assessment against country benchmarking, indigenous presence and corruption prevalence."),
+    m("eudr_mitig","Art. 11","Risk mitigation","Due diligence",["e4","s3"],"Art. 11 requires mitigation until risk is negligible, including independent audits and supplier capacity building."),
+    m("eudr_dds","Art. 4","Due diligence statement","Reporting",["e4","esrs2"],"Art. 4 requires a statement submitted through the information system before placing on the market.")
+  ]);
+
+  S("battery", "Battery Regulation obligations", "Regulation (EU) 2023/1542 concerning batteries and waste batteries.",
+    "Organised by the sustainability, labelling and end-of-life obligations in Chapters II, III and VIII.",
+    "https://eur-lex.europa.eu/eli/reg/2023/1542/oj", [
+    m("bat_cf","Art. 7","Carbon footprint declaration","Sustainability",["e1"],"Art. 7 requires a life-cycle carbon footprint declaration and performance class for EV, LMT and industrial batteries."),
+    m("bat_rec","Art. 8","Recycled content","Circularity",["e5"],"Art. 8 sets minimum recycled cobalt, lead, lithium and nickel, rising over time."),
+    m("bat_dd","Art. 48-53","Supply-chain due diligence policy","Due diligence",["s2","s3","g1"],"Arts. 48-53 require a due-diligence policy on cobalt, lithium, nickel and natural graphite, third-party verified."),
+    m("bat_pass","Art. 77","Battery passport","Transparency",["e5","esrs2"],"Art. 77 requires a digital battery passport per battery placed on the market from 2027."),
+    m("bat_epr","Art. 56-61","Producer responsibility and collection","End of life",["e5"],"Arts. 56-61 set extended producer responsibility, collection targets and recycling efficiencies.")
+  ]);
+
+  S("reach", "REACH obligations", "Regulation (EC) No 1907/2006 on the registration, evaluation, authorisation and restriction of chemicals.",
+    "Organised by the four processes the regulation is named after, plus supply-chain communication.",
+    "https://eur-lex.europa.eu/eli/reg/2006/1907/oj", [
+    m("reach_reg","Art. 6","Registration at 1 tonne a year","Registration",["e2"],"Art. 6 requires registration by manufacturers and importers of a substance at one tonne or more a year."),
+    m("reach_art","Art. 7","Substances in articles","Registration",["e2","e5"],"Art. 7 covers substances intended to be released from articles, and notification of SVHCs above 0.1%."),
+    m("reach_auth","Title VII","Authorisation of substances of very high concern","Authorisation",["e2"],"Annex XIV substances require authorisation for continued use."),
+    m("reach_restr","Title VIII","Restrictions","Restriction",["e2"],"Annex XVII restricts or prohibits specified uses."),
+    m("reach_comm","Art. 31-33","Safety data sheets and Art. 33 communication","Supply chain",["e2","s4"],"Arts. 31-33 require safety data sheets down the chain and SVHC information to recipients and, on request, consumers.")
+  ]);
+
+  S("cbam", "CBAM obligations", "Regulation (EU) 2023/956 establishing a carbon border adjustment mechanism.",
+    "Organised by the declarant, emissions and certificate obligations now that the definitive regime applies.",
+    "https://eur-lex.europa.eu/eli/reg/2023/956/oj", [
+    m("cbam_auth","Art. 5","Authorised CBAM declarant","Registration",["esrs2"],"Art. 5 requires authorisation before importing goods covered by Annex I."),
+    m("cbam_emb","Art. 7 + Annex IV","Embedded emissions calculation","Measurement",["e1"],"Art. 7 and Annex IV set how direct and, for some goods, indirect embedded emissions are determined."),
+    m("cbam_decl","Art. 6","Annual CBAM declaration","Reporting",["e1","esrs2"],"Art. 6 requires an annual declaration of goods imported and their embedded emissions."),
+    m("cbam_cert","Art. 20-24","Certificate purchase and surrender","Financial",["e1"],"Arts. 20-24 govern purchase, surrender and repurchase of CBAM certificates."),
+    m("cbam_verif","Art. 8","Verification by an accredited verifier","Assurance",["e1","esrs2"],"Art. 8 requires embedded emissions to be verified by an accredited verifier.")
+  ]);
+
+  S("eed", "EED Art. 11 obligations", "Directive (EU) 2023/1791 on energy efficiency, Art. 11.",
+    "Organised by the two consumption tiers and the duties that attach to each.",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401791", [
+    m("eed_enms","Art. 11(1)","Certified energy management system above 85 TJ","Systems",["e1"],"Art. 11(1) requires a certified EnMS where average annual consumption exceeds 85 TJ over three years."),
+    m("eed_audit","Art. 11(2)","Energy audit above 10 TJ","Audit",["e1"],"Art. 11(2) requires an energy audit above 10 TJ, repeated every four years."),
+    m("eed_plan","Art. 11(2)","Action plan published in the annual report","Reporting",["e1","esrs2"],"Art. 11(2) requires an action plan on the audit recommendations, published in the annual report with the implementation rate."),
+    m("eed_notify","Art. 11(3)","Notification to the national authority","Reporting",["esrs2"],"Art. 11(3) requires notifying the competent authority on crossing either threshold.")
+  ]);
+
+  S("sfdr", "SFDR obligations", "Regulation (EU) 2019/2088 on sustainability-related disclosures in financial services.",
+    "Organised by the entity-level and product-level disclosure duties and the PAI regime.",
+    "https://eur-lex.europa.eu/eli/reg/2019/2088/oj", [
+    m("sfdr_pol","Art. 3-5","Entity-level policies and remuneration","Entity",["esrs2","g1"],"Arts. 3-5 require sustainability risk policies and how remuneration is consistent with them."),
+    m("sfdr_pai","Art. 4 + Annex I","Principal adverse impact statement","Entity",["e1","e2","e3","e4","s1"],"Art. 4 and the RTS Annex I table of mandatory PAI indicators cover GHG, biodiversity, water, waste and social matters."),
+    m("sfdr_a8","Art. 8","Products promoting environmental or social characteristics","Product",["esrs2"],"Art. 8 governs products promoting environmental or social characteristics."),
+    m("sfdr_a9","Art. 9","Products with sustainable investment as their objective","Product",["esrs2"],"Art. 9 governs products with sustainable investment as their objective."),
+    m("sfdr_per","Art. 11","Periodic reporting","Product",["esrs2","e1"],"Art. 11 requires periodic reporting on the extent to which characteristics or objectives were met.")
+  ]);
+
+  S("taxonomy", "EU Taxonomy obligations", "Regulation (EU) 2020/852 on the establishment of a framework to facilitate sustainable investment.",
+    "Organised by the four conditions for alignment and the KPIs that must be reported.",
+    "https://eur-lex.europa.eu/eli/reg/2020/852/oj", [
+    m("tax_elig","Art. 1-3","Eligibility: is the activity described","Screening",["esrs2"],"Arts. 1-3 and the delegated acts determine whether an activity is described in the taxonomy at all."),
+    m("tax_sc","Art. 10-15","Substantial contribution to an objective","Screening",["e1","e2","e3","e4","e5"],"Arts. 10-15 set substantial-contribution criteria for the six environmental objectives."),
+    m("tax_dnsh","Art. 17","Do no significant harm","Screening",["e1","e2","e3","e4","e5"],"Art. 17 requires that the activity does no significant harm to any other objective."),
+    m("tax_safe","Art. 18","Minimum safeguards","Screening",["s1","s2","g1"],"Art. 18 requires alignment with the OECD Guidelines and the UN Guiding Principles."),
+    m("tax_kpi","Art. 8","Turnover, CapEx and OpEx KPIs","Reporting",["esrs2","e1"],"Art. 8 and its delegated act require the three KPIs with the prescribed templates.")
+  ]);
+})();
+
+
+// ======================================================================
 // ENGINE
 // ======================================================================
 const $ = id => document.getElementById(id);
@@ -3484,10 +3655,11 @@ function fwNode(id){
   const ev = evalApp(id);
   if(ev){
     const lbl = {in:"applies",likely:"likely applies",cond:"applies if…",out:"out of scope",vol:"voluntary"}[ev.s];
-    badges += `<span class="bdg ap-${ev.s}" title="${esc(ev.why)}">${lbl}</span>`;
+    badges += `<span class="bdg ap-${ev.s}" data-why="${esc(ev.why)}" aria-label="${esc(lbl)}: ${esc(ev.why)}" tabindex="0">${lbl}</span>`;
     if(ev.s==="out") div.classList.add("is-out");
   }
-  div.innerHTML = `<b><a href="${f.url}" target="_blank" rel="noopener" title="Open official source">${esc(f.name)} <span class="lnk">↗</span></a></b><span class="fw-code">${esc(f.full)}</span>${badges?`<div class="badges">${badges}</div>`:""}`;
+  const kd = KIND_DEF[kindOf(id)];
+  div.innerHTML = `<b><span class="kglyph" title="${esc(kd.label)} — ${esc(kd.note)}">${kd.glyph}</span><a href="${f.url}" target="_blank" rel="noopener" title="Open official source">${esc(f.name)} <span class="lnk">↗</span></a></b><span class="fw-code">${esc(f.full)}</span>${badges?`<div class="badges">${badges}</div>`:""}`;
   div.querySelector("a").addEventListener("click",e=>e.stopPropagation());
   div.addEventListener("click",()=>selectFramework(id));
   div.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();selectFramework(id);} });
@@ -4147,20 +4319,36 @@ function buildInstrumentSpines(){
   });
 }
 function renderSpinePicker(){
-  const opt=id=>`<option value="${id}">${esc(SPINES[id].label)}</option>`;
-  const byJur=j=>Object.keys(frameworks).filter(k=>frameworks[k].j===j && SPINES[k] && SPINES[k].instrument)
-    .sort((a,b)=>frameworks[a].name.localeCompare(frameworks[b].name)).map(opt).join("");
-  $("spineSel").innerHTML =
-    `<optgroup label="Standards with their own modules">${SPINE_ORDER.map(opt).join("")}</optgroup>`+
-    `<optgroup label="Single EU instruments (one node)">${byJur("EU")}</optgroup>`+
-    `<optgroup label="Single global instruments (one node)">${byJur("GL")}</optgroup>`;
+  // Grouped by what each axis legally IS, hardest law first. Any axis not
+  // placed in LEGAL_GROUPS falls into a final catch-all so nothing is lost.
+  const opt=id=>{
+    const sp=SPINES[id]; if(!sp) return "";
+    const n=(sp.modules||modules).length;
+    return `<option value="${id}">${esc(sp.label)}${n>1?` — ${n} modules`:""}</option>`;
+  };
+  const placed=new Set();
+  let html="";
+  LEGAL_GROUPS.forEach(g=>{
+    const ids=g.members.filter(id=>SPINES[id]);
+    if(!ids.length) return;
+    ids.forEach(id=>placed.add(id));
+    html += `<optgroup label="${esc(g.label)}">${ids.map(opt).join("")}</optgroup>`;
+  });
+  const rest=Object.keys(SPINES).filter(id=>!placed.has(id))
+    .sort((a,b)=>SPINES[a].label.localeCompare(SPINES[b].label));
+  if(rest.length) html += `<optgroup label="Other instruments">${rest.map(opt).join("")}</optgroup>`;
+  $("spineSel").innerHTML = html;
   $("spineSel").value = state.spine;
 }
+
 function renderSpineNote(){
   const d=spineDef();
   $("spineNote").classList.toggle("show", derivedSpine());
+  const singleNode = d.instrument
+    ? `<br>${esc(d.label)} is modelled as one node: its obligations have not yet been broken out into their constituent articles here. Everything bridges through the ESRS modules it touches. Structuring it is on the verification backlog.`
+    : "";
   $("spineNote").innerHTML = derivedSpine()
-    ? `${esc(d.full)}<br><b>Bridged through ESRS.</b> ${d.bridgeUrl?`<a href="${d.bridgeUrl}" target="_blank" rel="noopener">${esc(d.bridge)} ↗</a>`:esc(d.bridge)} Each line carries the ESRS module it travels through; open a connection to see it.`
+    ? `${esc(d.full)}<br><b>Bridged through ESRS.</b> ${d.bridgeUrl?`<a href="${d.bridgeUrl}" target="_blank" rel="noopener">${esc(d.bridge)} ↗</a>`:esc(d.bridge)} Each line carries the ESRS module it travels through; open a connection to see it.${singleNode}`
     : "";
   // Derived-axis badges spell out an ESRS code ("ESRS 2+10") rather than a
   // single symbol, so they need a visibly wider gap to sit centered in
