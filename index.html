@@ -229,7 +229,7 @@
       <div class="sub">How each ESRS module bonds to national, regional and voluntary requirements in Germany, Austria, Switzerland, France, Spain, Italy, Poland and the Netherlands. Pick a country, add a second to compare, and describe the reporting entity to see what applies to it.</div>
     </div>
     <div class="snap-tag">
-      <b>Snapshot 20 Sep 2026.</b> Omnibus I (Directive (EU) 2026/470) in force since 18 Mar 2026. Revised ESRS and the voluntary standard adopted 3 Jul 2026, in scrutiny. National transposition of the new scope is due by 19 Mar 2027.
+      <b>Snapshot 20 Sep 2026</b>, pending transposition statuses for Germany, the Netherlands and Spain re-verified 21 Sep 2026 (all unchanged). Omnibus I (Directive (EU) 2026/470) in force since 18 Mar 2026. Revised ESRS and the voluntary standard adopted 3 Jul 2026, in scrutiny. National transposition of the new scope is due by 19 Mar 2027.
     </div>
   </header>
 
@@ -266,12 +266,14 @@
     <div class="grp"><b>Level</b><span><span class="bdg sub" style="color:var(--muted)"><span>region</span></span> filed with a sub-national body</span></div>
   </div>
   <div class="legend">
-    <div class="grp"><b>Scope relation</b> (shown inside the cards on selection; switch to &ldquo;on the lines&rdquo; below for the old badges)</div>
-    <div class="grp"><span class="sym">⊆</span> narrower than the ESRS module</div>
+    <div class="grp"><b>Scope relation</b> — select a module or instrument; the badge on each line compares that instrument with the module the line lands on</div>
+    <div class="grp"><span class="sym">⊆</span> narrower than that module</div>
     <div class="grp"><span class="sym">⊇</span> broader</div>
     <div class="grp"><span class="sym">≈</span> partial overlap, additions on both sides</div>
-    <div class="grp"><span class="sym">=</span> co-extensive by design</div>
-    <div class="grp">Solid outline: official mapping or incorporation by reference. <span style="color:var(--amber-ink)">Dashed outline: reasoned comparison, no official mapping.</span></div>
+    <div class="grp"><span class="sym">=</span> co-extensive</div>
+    <div class="grp"><span class="sym" style="border:1.4px solid var(--text);border-radius:9px;padding:1px 7px;">=</span> solid: authored relation, stated directly against that ESRS module</div>
+    <div class="grp"><span class="sym" style="border:1.4px dashed var(--amber-ink);color:var(--amber-ink);border-radius:9px;padding:1px 7px;">=</span> <span style="color:var(--amber-ink)">dashed: derived, or authored but reasoned rather than officially mapped</span></div>
+    <div class="grp"><span class="rtag via" style="display:inline-block">via E1</span> in a card: the ESRS module this connection bridges through</div>
   </div>
 
   <div class="filterpanel" id="filterpanel">
@@ -1566,7 +1568,9 @@ const fwMeta = {
   reach:{slot:"po",app:{l:"any",n:"all",tr:"you manufacture or import substances at 1 t/year or more, or use substances of very high concern"}},
   ppwr:{slot:"ce",app:{l:"any",n:"all",tr:"you place packaging or packaged goods on the EU market"}},
   battery:{slot:"pr",app:{l:"any",n:"all",tr:"you place batteries, or products containing them, on the EU market"}},
-  paytransparency:{slot:"wf",app:{e:100,l:"any",n:"all",note:"Reporting by headcount: 250+ yearly, 150–249 and 100–149 every three years. Hiring-transparency rules apply to every employer."}},
+  paytransparency:{slot:"wf",app:{softE:100,l:"any",n:"all",
+    tr:"you employ anyone: the hiring-transparency duties (pay range in the job ad, no salary-history questions) bind every employer regardless of size. The pay-gap REPORTING duty is staggered by headcount — 250+ annually, 150–249 and 100–149 every three years",
+    note:"No size floor for the hiring-transparency duties. Reporting by headcount: 250+ yearly, 150–249 and 100–149 every three years."}},
   whistleblower:{slot:"wb",app:{e:50,l:"any",n:"all"}},
   sfdr:{slot:"fi",app:{nStrict:true,l:"any",n:FIN,tr:"you are a financial market participant or adviser. Other sectors meet SFDR only as data suppliers to investors"}},
   crrpillar3:{slot:"fi",app:{nStrict:true,l:"any",n:FIN,tr:"you are a credit institution subject to CRR"}},
@@ -1646,6 +1650,129 @@ const ESRS2026 = {
   // ESRS 1 (2026) paras 92 and 91.
   reliefs: "Joint operations without operational control may be excluded from environmental metric calculations under ESRS E2, E3, E4 and E5 (para 92). Partial-scope reporting is allowed where reliable data covers only part of operations or value chain, except for ESRS E1-8 GHG metrics (para 91)."
 };
+
+
+// National-law snapshot verification log. Each entry was re-checked against a
+// primary or official-register source on the date shown.
+const SNAPSHOT = {
+  taken: "20 September 2026",
+  reverified: "21 September 2026",
+  checks: [
+    {jur:"DE", item:"CSRD-Umsetzungsgesetz (BT-Drs. 21/1857)", finding:"Unchanged — still not promulgated. Government bill of 3 Sep 2025 plus the CDU/CSU and SPD amendment of late March 2026 folding in Directive (EU) 2026/470; public hearing in the Legal Affairs Committee held 13 April 2026; second and third readings still outstanding. HGB / CSR-RUG continues to bind.",
+     url:"https://www.drsc.de/news/csrd-umsetzungsgesetz-oeffentliche-anhoerung-aenderungsantrag/"},
+    {jur:"NL", item:"Implementatiewet CSRD (36 678)", finding:"Unchanged — still before the Tweede Kamer. The Finance Committee decided in February 2026 that the bill was not ready for plenary debate pending the Omnibus timetable. New fact recorded: a repair provision is planned deeming voluntary CSRD compliance for FY2024 and FY2025 to satisfy the implementing legislation.",
+     url:"https://www.eerstekamer.nl/wetsvoorstel/36678_wet_implementatie_richtlijn"},
+    {jur:"ES", item:"Proyecto de Ley LIES (121/000038)", finding:"Unchanged — still in parliamentary tramitación, not published in the BOE; the Commission infringement procedure remains open. Ley 11/2018 (EINF) continues to bind, and CNMV/ICAC have told wave-1 issuers to apply the ESRS meanwhile.",
+     url:"https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-38-1.PDF"},
+    {jur:"AT", item:"NaBeG (BGBl. I Nr. 6/2026)", finding:"Unchanged — confirmed in force. Passed by the Nationalrat 21 Jan 2026, promulgated 18 Feb 2026, effective the following day. It already anticipates part of Omnibus I by taking over the 1,000 employee / EUR 450m thresholds, and a further UGB amendment is still required before March 2027 to bring wave 2 into scope.",
+     url:"https://www.wko.at/nachhaltigkeit/csrd-faq-informationspflicht-nachhaltigkeitsaspekte"},
+    {jur:"CH", item:"NUFG (Vorentwurf)", finding:"Unchanged — still a preliminary draft. The Federal Council opened the consultation on 1 April 2026; it ran to 9 July 2026 and has closed. No dispatch to parliament yet. Reporting would bind undertakings from 1,000 full-time equivalents, dropping the public-interest criterion; the extended due-diligence duties would bind from 5,000 FTE and CHF 1.5bn turnover.",
+     url:"https://www.ejpd.admin.ch/de/bundesgesetz-ueber-die-nachhaltige-unternehmensfuehrung"},
+    {jur:"PL", item:"Ustawa o rachunkowości, rozdz. 6c", finding:"CHANGED — the tool was stale. The amending act was recorded here as a government draft; it was in fact signed and published as Dziennik Ustaw 2026 poz. 333 on 13 March 2026, in force 14 March 2026. It implements the Member State option letting wave-1 filers below the new 1,000 employee / EUR 450m scope opt out of sustainability reporting for FY2025 and FY2026. Corrected in the data.",
+     url:"https://www.gov.pl/web/finanse/dyrektywa-omnibus-i-dokonujaca-zmian-merytorycznych-w-sprawozdawczosci-zrownowazonego-rozwoju-zostala-opublikowana"},
+    {jur:"FR", item:"Ordonnance n° 2023-1142 + Décret n° 2023-1394", finding:"Unchanged — in force; France transposed first, in December 2023. Omnibus I is NOT yet transposed, so the 1,000 employee / EUR 450m scope has no effect in French law until the Code de commerce is amended, due by 19 March 2027. Until then the pre-Omnibus French thresholds remain the binding test. Waves 2 and 3 remain deferred two years by Loi n. 2025-391.",
+     url:"https://portail-rse.beta.gouv.fr/csrd/seuils-csrd-omnibus-criteres-d-application/"},
+    {jur:"IT", item:"D.Lgs. 125/2024", finding:"Unchanged — in force since 25 September 2024 (GU n. 212 of 10 September 2024). Omnibus I will be transposed by amending this decree; not yet done, due by 19 March 2027. Divergence recorded: Art. 1(o) extends reporting to financial holding groups above EUR 60m revenue or EUR 30m balance sheet, which Omnibus I does not carry over.",
+     url:"https://www.gazzettaufficiale.it/eli/id/2024/09/10/24G00145/sg"},
+    {jur:"NL", item:"Energiebesparingsplicht / informatieplicht (sub-national)", finding:"Unchanged and confirmed — floors of 50,000 kWh electricity or 25,000 m3 gas equivalent, next information return due 1 December 2027 under the Activiteitenbesluit transitional rule, investigation duty above 10 million kWh or 170,000 m3. New facts recorded as PROPOSED, in internet consultation and not final: payback period rising from five to seven years, the reporting party changing to building owner for building measures and activity operator for process measures, and some sectors moving from the investigation duty to the information duty. The earlier proposal to raise the floor to 100,000 kWh was dropped.",
+     url:"https://iplo.nl/thema/energiebesparing/verduurzaming-energiegebruik/informatieplicht-ter-verduurzaming-energiegebruik/"},
+    {jur:"ES", item:"Other regional climate acts (sub-national aggregate)", finding:"CHANGED — reframed, not re-verified. This node stood for five separate autonomous-community climate laws as if they shared one threshold. It is now labelled an aggregate placeholder that is explicitly not individually verified, because no single threshold is correct across Andalucia, Canarias, Catalunya, Navarra and Pais Vasco. It should be read as a prompt to check the applicable regional law.",
+     url:"https://www.miteco.gob.es/es/cambio-climatico.html"},
+    {jur:"CH", item:"Grossverbraucher-Modell (cantonal)", finding:"Unchanged and confirmed — more than 5 GWh heat or 0.5 GWh electricity a year, per consumption site, verified across Aargau, Zurich, Bern, Basel-Stadt, Thurgau and Luzern. Added: the threshold is per site not per company; three compliance routes exist (federal UZV, cantonal KZV, or an EVA with measures within three years); only the UZV entitles a refund of the CO2 levy and the grid surcharge. MuKEn 2025 was adopted in August 2025 and is being transposed into cantonal law.",
+     url:"https://www.zh.ch/de/umwelt-tiere/energie/grossverbraucher.html"},
+    {jur:"FR", item:"Redevances des agences de l'eau (sub-national)", finding:"Unchanged and confirmed — abstraction above 10,000 m3 a year, or 7,000 m3 in a zone de repartition des eaux, under art. L.213-10-9. Added: annual declaration due by 31 March through the agences de l'eau teleservices portal, a declaration issued must be validated even for nil abstraction, and charges below EUR 100 are not recovered. Flagged: several basin agencies state 7,000 m3 as the operative threshold for drinking-water and economic uses, so the applicable agency governs.",
+     url:"https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006195231/"},
+    {jur:"DE", item:"Wasserentnahmeentgelte (sub-national)", finding:"CHANGED — the entry was vague and is now precise. It said only that most Laender levy the charge. In fact 14 of the 16 levy it as at 21 September 2026: Bayern introduced a Wassercent of 10 cents per cubic metre from 1 July 2026, leaving only Hessen and Thueringen without one. Rates run from 5 cents in Nordrhein-Westfalen and Sachsen-Anhalt to 31 cents in Berlin. Exemption thresholds and sector exemptions differ substantially by Land, and the Bavarian law contains no metering obligation.",
+     url:"https://www.vku.de/themen/preise-und-gebuehren/artikel/neue-vku-grafik-wasserentnahmeentgelte-der-bundeslaender-2026-im-vergleich/"}
+  ],
+  notChecked: "20 of 116 instruments have been re-checked against a source, including all eight reporting laws and 5 of the 16 sub-national instruments. The remaining 11 sub-national instruments — Austrian water consents, the Balearic carbon register, Spanish PRTR and water regimes, Italian AIA/PRTR and water concessions, Polish environmental fees and the BDO register, and the Dutch PRTR, water-board and nitrogen regimes — and the topical national instruments carry the 20 September 2026 snapshot. Every instrument now states its own verification status in the tool and in the exports, so verified and unverified rows are no longer presented identically."
+};
+
+
+// Instruments whose facts were re-checked against a primary or competent-authority
+// source, with the date and the source. Everything absent from this map still
+// carries the 20 September 2026 snapshot and has NOT been re-verified.
+const VERIFIED = {
+  de_csrdug:{on:"21 Sep 2026", url:"https://www.drsc.de/news/csrd-umsetzungsgesetz-oeffentliche-anhoerung-aenderungsantrag/"},
+  nl_csrd:{on:"21 Sep 2026", url:"https://www.eerstekamer.nl/wetsvoorstel/36678_wet_implementatie_richtlijn"},
+  es_lies:{on:"21 Sep 2026", url:"https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-38-1.PDF"},
+  nabeg:{on:"21 Sep 2026", url:"https://www.wko.at/nachhaltigkeit/csrd-faq-informationspflicht-nachhaltigkeitsaspekte"},
+  ch_nufg:{on:"21 Sep 2026", url:"https://www.ejpd.admin.ch/de/bundesgesetz-ueber-die-nachhaltige-unternehmensfuehrung"},
+  pl_uor:{on:"21 Sep 2026", url:"https://www.gov.pl/web/finanse/dyrektywa-omnibus-i-dokonujaca-zmian-merytorycznych-w-sprawozdawczosci-zrownowazonego-rozwoju-zostala-opublikowana"},
+  fr_csrd:{on:"21 Sep 2026", url:"https://portail-rse.beta.gouv.fr/csrd/seuils-csrd-omnibus-criteres-d-application/"},
+  it_125:{on:"21 Sep 2026", url:"https://www.gazzettaufficiale.it/eli/id/2024/09/10/24G00145/sg"},
+  nl_energie:{on:"21 Sep 2026", url:"https://iplo.nl/thema/energiebesparing/verduurzaming-energiegebruik/informatieplicht-ter-verduurzaming-energiegebruik/"},
+  ch_grossverbraucher:{on:"21 Sep 2026", url:"https://www.zh.ch/de/umwelt-tiere/energie/grossverbraucher.html"},
+  fr_agences_eau:{on:"21 Sep 2026", url:"https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006195231/"},
+  de_wasserentgelt:{on:"21 Sep 2026", url:"https://www.vku.de/themen/preise-und-gebuehren/artikel/neue-vku-grafik-wasserentnahmeentgelte-der-bundeslaender-2026-im-vergleich/"},
+  eudr:{on:"21 Sep 2026", url:"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32023R1115"},
+  battery:{on:"21 Sep 2026", url:"https://eur-lex.europa.eu/eli/reg/2023/1542/oj"},
+  ppwr:{on:"21 Sep 2026", url:"https://eur-lex.europa.eu/eli/reg/2025/40/oj/eng"},
+  reach:{on:"21 Sep 2026", url:"https://eur-lex.europa.eu/eli/reg/2006/1907/oj"},
+  eed:{on:"21 Sep 2026", url:"https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202402002"},
+  iepr:{on:"21 Sep 2026", url:"https://environment.ec.europa.eu/topics/industrial-emissions-and-safety/industrial-emissions-portal-regulation-iepr_en"},
+  cbam:{on:"21 Sep 2026", url:"https://cbamguide.com/learn/sectors/"},
+  ied:{on:"21 Sep 2026", url:"https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/surface-treatment-using-organic-solvents-including-wood-and-wood-products-preservation"}
+};
+
+
+// ======================================================================
+// UNCERTAIN — points where the sources conflict, or where we know we do
+// not know. Each names the conflict and cites both sides. These are NOT
+// disclaimers: they are specific, resolvable questions left open.
+// ======================================================================
+const UNCERTAIN = {
+  fr_agences_eau: {
+    issue: "Conflicting thresholds: the statute says 10,000 m³ (7,000 m³ in a zone de répartition des eaux), but three basin agencies publish 7,000 m³ as the operative figure with no ZRE qualifier.",
+    detail: "Art. L.213-10-9 of the Code de l'environnement sets liability above 10,000 m³ a year, or 7,000 m³ in a ZRE. Agence de l'eau Rhône Méditerranée Corse restates exactly that. But Loire-Bretagne states liability at 7,000 m³ or more for both drinking-water and industrial abstraction, Adour-Garonne states the charge is not due below 7,000 m³, and Seine-Normandie says the same, none of them qualifying it by ZRE. We cannot tell from these sources whether 7,000 m³ is a use-specific statutory floor we are misreading, a programme-level decision of each agency under the 12th programme, or simply how the agencies present the ZRE case. Do not rely on the 10,000 m³ figure to conclude you are out of scope: check the agency that covers your basin.",
+    sources: [
+      ["Art. L.213-10-9, Code de l'environnement (Légifrance)", "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/LEGISCTA000006195231/"],
+      ["Agence de l'eau Rhône Méditerranée Corse — 10,000 m³, or 7,000 m³ in ZRE", "https://www.eaurmc.fr/jcms/vmr_7926/fr/redevance-pour-prelevement-sur-la-ressource-en-eau"],
+      ["Agence de l'eau Loire-Bretagne — liable at 7,000 m³ or more", "https://aides-redevances.eau-loire-bretagne.fr/home/redevances/entreprises/prelevement-de-leau-pour-lindustrie.html"],
+      ["Agence de l'eau Adour-Garonne — not due below 7,000 m³", "https://eau-grandsudouest.fr/vos-redevances/collectivite-territoriale-leurs-groupements"],
+      ["Agence de l'eau Seine-Normandie — not due below 7,000 m³", "https://www.eau-seine-normandie.fr/les-aides-et-redevances/les-redevances/prelevement-pour-alimentation-en-eau-potable"]
+    ]
+  },
+
+  es_ccaa_clima: {
+    issue: "Unknown which of the five autonomous communities actually impose a corporate duty. The node may overstate simply by existing.",
+    detail: "This single node stands for climate legislation in Andalucía, Canarias, Catalunya, Navarra and País Vasco. We have not established, region by region, which of them impose a reporting, registration or inventory duty on undertakings as opposed to setting targets that bind only the regional administration. It is possible that only one or two carry a genuine corporate obligation, in which case a single node marked mandatory overstates the position for the other three. Treat it as a prompt to check the applicable regional law. The specific question to resolve is, for each of the five: is there a corporate duty, what is its threshold, which register receives it, and what is the deadline.",
+    sources: [
+      ["MITECO — national climate change portal, gateway to regional regimes", "https://www.miteco.gob.es/es/cambio-climatico.html"],
+      ["Ley 7/2021 de cambio climático y transición energética (state-level frame)", "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8447"]
+    ]
+  },
+
+  de_wasserentgelt: {
+    issue: "A fact with a short half-life: the number of Länder levying the charge changed this year and may change again.",
+    detail: "Bayern introduced a Wassercent of 10 cents/m³ on 1 July 2026, taking the count from 13 to 14 of 16. Only Hessen and Thüringen now have none — and Hessen, which abolished its own charge in stages from 2003, commissioned a study in 2023 on reintroducing one. WHAT TO WATCH: any Hessen or Thüringen bill introducing a charge; rate changes, which happen most years (Hamburg rose to 19.66 and Schleswig-Holstein to 14.90 cents/m³ in the latest comparison); and the federal harmonisation debate under the Nationale Wasserstrategie, where a nationwide charge is an explicit action item. Also watch the Bavarian implementation: the law as passed contains no metering obligation, which was criticised in the Landtag and may be revisited.",
+    sources: [
+      ["VKU — Länder comparison 2026, Bavarian Wassercent from 1 July 2026", "https://www.vku.de/themen/preise-und-gebuehren/artikel/neue-vku-grafik-wasserentnahmeentgelte-der-bundeslaender-2026-im-vergleich/"],
+      ["VKU — Hessen and Thüringen do not levy; Hessen study commissioned 2023", "https://www.vku.de/themen/preise-und-gebuehren/artikel/aktualisierte-vku-grafik-stand-2024-wasserentnahmeentgelte-der-bundeslaender-im-vergleich/"],
+      ["BUND — Wasserentnahmeentgelte der Länder, June 2025, exemptions by Land", "https://www.bund.net/fileadmin/user_upload_bund/publikationen/fluesse/Wasserentnahmeentgelte-Laender-Bericht-BUND-2025.pdf"]
+    ]
+  }
+};
+
+// ======================================================================
+// BACKLOG — the staged verification queue. Ordered by consequence: an
+// unverified threshold can state a duty wrongly; an unverified sector tag
+// can only fail to prompt.
+// ======================================================================
+const BACKLOG = [
+  {stage:1, item:"es_baleares", what:"Balearic carbon-footprint register: confirm the 50-employee / €10m threshold, the registration deadline and whether it reaches undertakings merely operating in the islands", why:"States a concrete corporate duty with numbers a user would act on", status:"done 21 Sep 2026"},
+  {stage:1, item:"at_wrg", what:"Austrian water-rights consents: confirm which consents carry a measurement or reporting duty and to whom", why:"Sub-national duty, currently described only as 'any holder of a consent'", status:"queued"},
+  {stage:1, item:"pl_oplaty", what:"Polish environmental fees: confirm the PLN 800 non-payment threshold and that the statement remains due below it", why:"A specific numeric claim that determines whether a filing is needed", status:"queued"},
+  {stage:2, item:"es_prtr", what:"PRTR-España: confirm RD 508/2007 Annex I activities and the reporting deadline", why:"Threshold is by activity annex, not size", status:"queued"},
+  {stage:2, item:"es_aguas", what:"Ley de Aguas concessions and discharge authorisations: confirm who must report and how often", why:"Currently described only as 'concession holders'", status:"queued"},
+  {stage:2, item:"it_tua", what:"D.Lgs. 152/2006 Annex VIII (AIA) and the PRTR declaration due 30 April", why:"Deadline and annex scope both act-upon-able", status:"queued"},
+  {stage:2, item:"it_acque", what:"Regional water concessions: confirm that the duty is regional and what varies", why:"Shares a citation with it_tua; scope boundary unclear", status:"queued"},
+  {stage:3, item:"pl_bdo", what:"BDO register: confirm which product categories trigger registration and the annual report deadline", why:"Wide product scope, frequently amended", status:"queued"},
+  {stage:3, item:"nl_emjv", what:"e-MJV PRTR report: confirm the 31 March deadline and which installations are caught", why:"Concrete deadline", status:"queued"},
+  {stage:3, item:"nl_waterschap", what:"Water-board discharge levy: confirm the pollution-unit band above which a measurement-based return is required", why:"Threshold described approximately", status:"queued"},
+  {stage:3, item:"nl_natuur", what:"Natura 2000 nitrogen: confirm the current permitting position, which has been politically volatile", why:"Most volatile item in the set", status:"queued"},
+  {stage:4, item:"NACE division tags", what:"35 national instruments carry division tags marked reasoned-national; 14 of the 16 sub-national instruments carry division tags and NONE is verified", why:"A tag can only under-prompt, never exclude, so this ranks below any threshold work", status:"queued"}
+];
 
 // NACE division hints, generated — one entry per instrument.
 // divs: NACE Rev. 2.1 divisions the instrument's own scope text reaches.
@@ -2104,7 +2231,7 @@ const umbrella2 = {
     submitted:"Would be filed with the Unternehmensregister inside the management report, in ESEF format with digital tagging.",
     shared:c=>`Everything. The bill points to the ESRS delegated act, so ${c} would apply as written.`,
     esrsOnly:()=>"N/A.", fwOnly:()=>"N/A. German add-ons in the bill concern assurance providers, not content."},
-  ch_nufg:{status:"pend", scopeRel:"coext",
+  ch_nufg:{status:"pend", scopeRel:"partial",
     threshold:"As consulted: CSRD thresholds (1,000 employees, €450m) for reporting and CSDDD thresholds (5,000 employees, €1.5bn) for due diligence.",
     reason:"Federal Council's indirect counter-proposal to the second Responsible Business Initiative. Would fold Art. 964a–l CO into one act aligned with EU law.",
     submitted:"To be set. Today's reports are approved by the board and general meeting and published for ten years.",
@@ -2112,7 +2239,7 @@ const umbrella2 = {
     esrsOnly:()=>"Unknown until the dispatch to parliament is published.",
     fwOnly:()=>"Possible Swiss-specific supervision and liability rules. Treat as unsettled."},
   fr_csrd:{status:"mand", scopeRel:"coext", scopeConf:"high",
-    threshold:"In force for wave-1 filers since FY2024. Waves 2 and 3 deferred two years by Loi n° 2025-391. Post-Omnibus scope (1,000 employees and €450m) applies once a 2026 DDADUE law amends the Code de commerce.",
+    threshold:"In force for wave-1 filers since FY2024 under Ordonnance n° 2023-1142 and Décret n° 2023-1394. Waves 2 and 3 deferred two years by Loi n° 2025-391. Re-verified 21 Sep 2026: unchanged — Omnibus I is not yet transposed. The 1,000 employee / €450m scope therefore has NO effect in French law until the Code de commerce is amended, which is due by 19 Mar 2027. Until then the pre-Omnibus French thresholds remain the binding test, and an undertaking sitting between the old and new scope should document its position rather than assume it has left the scope.",
     reason:"France transposed first, in December 2023, replacing the DPEF (déclaration de performance extra-financière).",
     submitted:"Filed with the greffe du tribunal de commerce inside the rapport de gestion. AMF supervises issuers; H2A oversees sustainability auditors.",
     shared:c=>`Everything. The ordonnance refers to the ESRS delegated act, so ${c} applies as written.`,
@@ -2131,13 +2258,13 @@ const umbrella2 = {
     shared:c=>`Everything once enacted. ${c} would apply as written.`,
     esrsOnly:()=>"N/A.", fwOnly:()=>"Open question: whether Spain keeps EINF-style duties for the 250–1,000 employee band."},
   it_125:{status:"mand", scopeRel:"coext", scopeConf:"high",
-    threshold:"In force since 25 Sep 2024 for wave-1 filers. Waves 2 and 3 deferred by L. 118/2025. Omnibus scope to be written into the decree by 19 Mar 2027.",
+    threshold:"In force since 25 Sep 2024 for wave-1 filers (GU n. 212 of 10 Sep 2024). Waves 2 and 3 deferred by L. 118/2025. Re-verified 21 Sep 2026: unchanged — Omnibus I will be transposed by amending D.Lgs. 125/2024 itself, due by 19 Mar 2027 and not yet done, so Italian undertakings face old national thresholds against new EU ones in the interim. Note one divergence: Art. 1(o) of the Italian decree extends reporting to financial holding groups above €60m revenue or €30m balance sheet, which Omnibus I does not carry over.",
     reason:"Italy's CSRD transposition, replacing the DNF regime of D.Lgs. 254/2016.",
     submitted:"Registro delle imprese inside the relazione sulla gestione. CONSOB supervises issuers; MEF registers sustainability auditors.",
     shared:c=>`Everything. The decree refers to the ESRS delegated act, so ${c} applies as written.`,
     esrsOnly:()=>"N/A.", fwOnly:()=>"N/A."},
   pl_uor:{status:"mand", scopeRel:"coext", scopeConf:"high",
-    threshold:"In force 1 Jan 2025 for wave-1 filers. The government has adopted a draft taking over the 1,000 employee / €450m scope and letting wave-1 filers below it opt out for 2025–26.",
+    threshold:"In force 1 Jan 2025 for wave-1 filers. CORRECTED 21 Sep 2026: the amending act is no longer a draft — the Ustawa z 27 lutego 2026 r. o zmianie ustawy o rachunkowości was signed by the President, published in Dziennik Ustaw 2026 poz. 333 on 13 March 2026 and in force from 14 March 2026. It implements the Member State option in Directive (EU) 2026/470, letting wave-1 filers that fall below the new 1,000 employee / €450m scope opt out of sustainability reporting for financial years 2025 and 2026. The opt-out is voluntary and is a decision for the entity's management; it covers only sustainability reporting, leaving the rest of the Accounting Act intact. Full Omnibus I transposition is still outstanding, due by 19 March 2027.",
     reason:"Poland's CSRD transposition: new Chapter 6c of the Accounting Act, with assurance rules in the Statutory Auditors Act.",
     submitted:"National Court Register (KRS) inside the management report. KNF supervises issuers; PANA oversees auditors.",
     shared:c=>`Everything. Chapter 6c points to the ESRS delegated act, so ${c} applies as written.`,
@@ -2150,7 +2277,7 @@ const umbrella2 = {
     esrsOnly:c=>`${c}'s datapoints, double materiality, value-chain coverage, assurance and tagging.`,
     fwOnly:()=>"None."},
   nl_csrd:{status:"pend", scopeRel:"coext", scopeConf:"high",
-    threshold:"Scope being rewritten to 1,000 employees and €450m by a further nota van wijziging. The cabinet intends to use the Member State option to release wave-1 filers below that for FY2025–26.",
+    threshold:"Scope being rewritten to 1,000 employees and €450m by a further nota van wijziging. The cabinet intends to use the Member State option to release wave-1 filers below that for FY2025–26. Re-verified 21 Sep 2026: still before the Tweede Kamer — the Finance Committee decided in February 2026 that the bill was not yet ready for plenary debate pending the Omnibus timetable. The cabinet has announced a repair provision (reparatiebepaling, kst-36678-11) deeming undertakings and auditors that already complied voluntarily with the CSRD for financial years 2024 and 2025 to have met their obligations under the implementing legislation.",
     reason:"Dutch CSRD transposition, split between an Act (assurance rules) and an Implementatiebesluit (the reporting duty itself).",
     submitted:"Kamer van Koophandel; AFM for issuers and audit firms.",
     shared:c=>`Everything once in force. ${c} would apply as written.`,
@@ -2213,7 +2340,7 @@ row("s1","entgtranspg","mand",{
   esrsOnly:"A quantified unadjusted gender pay gap and the top-to-median pay ratio. The German report asks for neither.",
   fwOnly:"None of substance."});
 row("e3","de_wasserentgelt","mand",{
-  threshold:"Site-level abstraction above the Land's exemption volume (a few thousand m³ a year in most Länder). Rates and exemptions for cooling or mining differ.",
+  threshold:"CORRECTED 21 Sep 2026. Levied by 14 of the 16 L\u00e4nder: Bayern introduced a Wassercent of 10 cents/m\u00b3 from 1 July 2026, leaving only Hessen and Th\u00fcringen without one (Hessen abolished its charge in stages from 2003). Rates range from 5 cents/m\u00b3 in Nordrhein-Westfalen and Sachsen-Anhalt to 31 cents/m\u00b3 in Berlin; Hamburg rose to 19.66 and Schleswig-Holstein to 14.90 cents/m\u00b3. Exemption thresholds, the treatment of groundwater versus surface water, and sector exemptions for agriculture, hydropower, mining and parts of industry differ substantially by Land, so the applicable Landesgesetz governs. Note that Bavaria's law contains no metering obligation.",
   reason:"Länder charge for abstraction under their own water acts. The annual volume declaration is the most granular water dataset a German site produces.",
   submitted:"Land water authority or the Land's collecting agency, usually by 1 March for the previous year.",
   rel:"Data source for E3 water withdrawal.",
@@ -2289,7 +2416,7 @@ row("e1","ch_co2","mand",{
   esrsOnly:"Scope 2 and 3, transition plan, financial effects.",
   fwOnly:"Measure-level economics in the target agreement. KlG roadmaps are voluntary but unlock subsidies."});
 row("e1","ch_grossverbraucher","mand",{
-  threshold:"Sites above 5 GWh heat or 0.5 GWh electricity a year.",
+  threshold:"Sites above 5 GWh heat or 0.5 GWh electricity a year. Re-verified 21 Sep 2026 across Aargau, Z\u00fcrich, Bern, Basel-Stadt, Thurgau and Luzern: the threshold is per consumption site (Verbrauchsst\u00e4tte), not per company, so a multi-site group can be caught at one location only. Three compliance routes: a federal universal target agreement (UZV, ten years), a cantonal target agreement (KZV), or an energy-consumption analysis (EVA) with economic measures implemented within three years. Only the UZV entitles the undertaking to a refund of the CO2 levy and the grid surcharge. Basis is MuKEn Part L; MuKEn 2025 was adopted in August 2025 and is being transposed into cantonal law, so details will shift canton by canton.",
   reason:"Energy is a cantonal competence. Most cantons have adopted the MuKEn large-consumer article.",
   submitted:"Cantonal energy office; yearly reporting under a universal or cantonal target agreement.",
   rel:"Data source for E1 energy consumption.",
@@ -2410,7 +2537,7 @@ row("e5","fr_gerep","mand",{
   esrsOnly:"Resource inflows, circular design, targets.",
   fwOnly:"Per-site detail."});
 row("e3","fr_agences_eau","mand",{
-  threshold:"Abstraction above 10,000 m³ a year (7,000 m³ in water-distribution zones), or non-domestic pollution discharges.",
+  threshold:"Abstraction above 10,000 m\u00b3 a year, or 7,000 m\u00b3 in a zone de r\u00e9partition des eaux (ZRE), under art. L.213-10-9 of the Code de l'environnement; also non-domestic pollution discharges. Re-verified 21 Sep 2026: thresholds confirmed. Added — the annual declaration is due by 31 March for the preceding year through the agences de l'eau teleservices portal, and a declaration that has been issued must be validated even if nothing was abstracted. Charges below EUR 100 are not recovered (art. L.213-11-10). Several basin agencies state 7,000 m\u00b3 as the operative threshold for drinking-water and economic uses, so check the applicable agency rather than assuming the 10,000 m\u00b3 figure.",
   reason:"France manages water by river basin. The agencies fund themselves from these charges.",
   submitted:"The competent agence de l'eau, online, by 31 March.",
   rel:"Data source for E3.",
@@ -2524,7 +2651,7 @@ row("e1","es_baleares","mand",{
   esrsOnly:"Group perimeter, Scope 3, the rest of E1.",
   fwOnly:"Island-only boundary and a split between ETS and diffuse emissions."});
 row("e1","es_ccaa_clima","mand",{
-  threshold:"Varies by region; typically large establishments or emitters above a tonnage threshold.",
+  threshold:"AGGREGATE PLACEHOLDER — not individually verified. This single node stands for five separate autonomous-community climate laws (Andalucía, Canarias, Catalunya, Navarra, País Vasco) with different scopes, thresholds, registers and deadlines. Each typically bites on large establishments or emitters above a tonnage threshold, but the figures were not checked region by region and no single threshold is correct for all five. Treat as a prompt to check the applicable regional law, not as a statement of duty.",
   reason:"Spanish regions legislate on climate in parallel to the State. Andalucía's SAER, for instance, has a mandatory tier for larger emitters.",
   submitted:"Regional climate office.",
   rel:"Overlap with the E1 inventory at establishment level.",
@@ -2856,7 +2983,7 @@ row("e1","nl_co2heffing","mand",{
   esrsOnly:"Group inventory, Scope 2 and 3, transition plan.",
   fwOnly:"Dispensation rights and levy due, which feed E1's internal-carbon-price and financial-effects narrative."});
 row("e1","nl_energie","mand",{
-  threshold:"Sites using 50,000 kWh or 25,000 m³ gas a year: information return every four years (next due 1 Dec 2027). Above 10 million kWh or 170,000 m³: energy study as well.",
+  threshold:"Sites using 50,000 kWh electricity or 25,000 m\u00b3 gas equivalent a year: information return every four years, next due 1 Dec 2027 under the Activiteitenbesluit transitional rule. Above 10 million kWh or 170,000 m\u00b3 an energy-investigation duty applies instead. Re-verified 21 Sep 2026: thresholds and the 1 Dec 2027 date confirmed. PROPOSED for 2027, in internet consultation and not yet final: the payback period for mandatory measures rises from five to seven years; the reporting party changes so the building owner reports building measures and the activity operator reports process measures; and some sectors move from the investigation duty to the information duty. An earlier proposal to raise the floor to 100,000 kWh was dropped, so the floors are unchanged.",
   reason:"A duty to act, not only to report, and since 2023 extended to ETS and permit-holding sites.",
   submitted:"RVO eLoket; checked and enforced by the municipality through its omgevingsdienst.",
   rel:"Data source for E1 energy and actions.",
@@ -2986,7 +3113,7 @@ const SPINES = {
       M("gri302","GRI 302","Energy","Environmental",["e1"],"verified","302-1 to E1-5 37/38; 302-3 to E1-5 40."),
       M("gri303","GRI 303","Water and Effluents","Environmental",["e3","e2"],"corrected","303-1/3/4/5 to E3; 303-2 to E2-3. E2 added."),
       M("gri304","GRI 304","Biodiversity (2024)","Environmental",["e4"],"verified","304-1..304-4 to E4. (GRI 101:2024 supersedes GRI 304 from 1 Jan 2026.)"),
-      M("gri305","GRI 305","Emissions","Environmental",["e1","e2"],"verified","305-1..305-5 to E1; 305-6/305-7 to E2."),
+      M("gri_305","GRI 305","Emissions","Environmental",["e1","e2"],"verified","305-1..305-5 to E1; 305-6/305-7 to E2."),
       M("gri306","GRI 306","Waste","Environmental",["e5","esrs2"],"corrected","306-1..306-5 to E5-5; 306-1 also to ESRS 2 SBM-3. ESRS 2 added."),
       M("gri308","GRI 308","Supplier Environmental Assessment","Environmental",["g1","esrs2"],"corrected","308-1 to G1-2; 308-2 to ESRS 2 SBM-3. E5 was not supported by the index and has been removed."),
       M("gri401","GRI 401","Employment","Social",["s1"],"verified","401-1 to S1-6; 401-2 to S1-11; 401-3 to S1-15."),
@@ -3135,6 +3262,10 @@ const SPINE_ORDER = ["esrs","gri","issb","vsme","csddd","tcfd","tnfd","cdp","oec
 // ENGINE
 // ======================================================================
 const $ = id => document.getElementById(id);
+// One place decides a module's display name. ESRS modules carry the revised
+// (2026) title; the Set 1 title is kept for the tooltip so the change is visible.
+const modName = m => (ESRS2026.renames[m.id] ? ESRS2026.renames[m.id].now : m.name);
+const modSet1Name = m => (ESRS2026.renames[m.id] ? ESRS2026.renames[m.id].set1 : null);
 // Phase-in provisions come from the adopted revised standard itself
 // (ESRS 1 (2026) paras 125-127), not from secondary reporting.
 const PHASEIN = ESRS2026.phaseIn;
@@ -3233,6 +3364,10 @@ function evalApp(fwId){
     }
   }
   if(size==="out") return {s:"out", why:"Below the size threshold."};
+  // softE: a duty that binds everyone, but whose reporting tier starts at a
+  // headcount. At or above it the verdict is definite; below it the trigger governs.
+  if(a.tr && a.softE && eb && eb.min>=a.softE)
+    return {s:"in", why:`At or above ${a.softE.toLocaleString("en")} employees the reporting duty applies directly. ${a.tr}.`};
   if(a.tr){
     // A division hint RAISES confidence; it never excludes. These triggers
     // attach to an activity, installation, product or import, not to the
@@ -3302,7 +3437,6 @@ const rowPasses = r => filterState.status.has(r.status) && filterState.scope.has
 const liveParts = c => c.parts.filter(p=>rowPasses(p.r));
 const connVisible = c => fwShown(c.fw) && liveParts(c).length>0;
 function connStatus(c){ const st=liveParts(c).map(p=>p.r.status); return st.includes("mand")?"mand":st.includes("pend")?"pend":"vol"; }
-function viaCodes(c){ return [...new Set(liveParts(c).map(p=>p.via).filter(Boolean))].map(id=>modOf(id).code); }
 
 // ---------------------------------------------------------------- country strip
 function renderStrip(){
@@ -3399,9 +3533,9 @@ function renderSpine(){
     }
     const live=visMods.has(m.id);
     const d=document.createElement("div"); d.className="spine-node"+(live?"":" empty"); d.dataset.esrs=m.id;
-    const rn = !derivedSpine() && ESRS2026.renames[m.id];
-    d.innerHTML=`<div class="code">${esc(m.code)}</div><div class="name">${esc(rn?rn.now:m.name)}</div>`
-      + (rn?`<div class="pillar" title="Renamed by the revised ESRS (Appendix A of ESRS 1 (2026)). ESRS Set 1 called it &quot;${esc(rn.set1)}&quot;.">${esc(m.pillar)} · renamed 2026</div>`
+    const rn = !derivedSpine() && modSet1Name(m);
+    d.innerHTML=`<div class="code">${esc(m.code)}</div><div class="name">${esc(derivedSpine()?m.name:modName(m))}</div>`
+      + (rn?`<div class="pillar" title="Renamed by the revised ESRS (Appendix A of ESRS 1 (2026)). ESRS Set 1 called it &quot;${esc(rn)}&quot;.">${esc(m.pillar)} · renamed 2026</div>`
            :`<div class="pillar">${live?esc(m.pillar):"nothing in this map maps to it"}</div>`);
     if(live){
       d.tabIndex=0; d.setAttribute("role","button");
@@ -3470,7 +3604,12 @@ function drawLines(){
       + (lr.derived
           ? ` \u2014 derived. ${axisMod.code} spans ${spanTxt}; this instrument reaches ${lr.have.length===lr.A.length?"all of it":haveTxt}.`
           : ` \u2014 authored relation (${lr.conf==="high"?"official mapping or incorporated by reference":"reasoned"}).`);
-    if(state.bridgeMode==="lines" && lr.derived) label += " via " + lr.have.map(x=>modOf(x).code).join("+");
+    if(state.bridgeMode==="lines" && lr.derived){
+      // Keep the label narrow enough to sit inside the gutter — a long "via A+B+C"
+      // string overflows it and forces the badge onto a card. Full list is in the tooltip.
+      const cds = lr.have.map(x=>modOf(x).code);
+      label += " " + (cds.length>1 ? `${cds[0]}+${cds.length-1}` : cds[0]);
+    }
     if(!label) return;
     // Only draw the text badge when something is selected and this connection
     // is part of the highlighted set. A "hub" instrument like CSRD legally
@@ -3681,14 +3820,26 @@ const jTag = j => `<span class="tag j" style="background:var(--j-${j.toLowerCase
 const scopeSymbols = {narrower:"⊆ narrower", broader:"⊇ broader", partial:"≈ partial overlap", coext:"= co-extensive"};
 function scopeBlock(r){
   const conf = r.scopeConf==="high" ? '<span class="tag conf">OFFICIAL / BY REFERENCE</span>' : '<span class="tag pend">REASONED · NO OFFICIAL MAPPING</span>';
+  const vintage = r.vintage==="set1"
+    ? `<div class="field"><b>Datapoint vintage</b><span>Written against <b>ESRS Set 1</b> (Delegated Regulation (EU) 2023/2772). The revised ESRS adopted 3 Jul 2026 replace Annexes I and II in full, cutting mandatory datapoints by 61% and removing every voluntary datapoint. They apply to financial years beginning on or after 1 Jan 2027, with voluntary early application for FY2026; until the act clears scrutiny, <b>Set 1 remains the legal baseline</b>. Module structure is unchanged, so the connection holds; the ESRS-only text may list datapoints that fall away.${PHASEIN[r.esrs]?" <b>Phase-in:</b> "+esc(PHASEIN[r.esrs]):""}</span></div>`
+    : "";
+  const drRef = (r.vintage==="set1" && hasDrRef(r))
+    ? `<div class="field"><b>Set 1 DR references</b><span>The text above cites disclosure requirements using <b>ESRS Set 1 numbering</b>, and the revised standard renumbered some. Confirmed from the adopted act: gross Scope 1, 2 and 3 GHG emissions moved from E1-6 to <b>E1-8</b>, and anticipated climate financial effects from E1-9 to <b>E1-11</b>. Other citations here have not been re-resolved, so check any DR number against the current text.</span></div>`
+    : "";
+  const unc = UNCERTAIN[r.fw]
+    ? `<div class="field" style="border-left:3px solid var(--amber-ink);padding-left:9px"><b style="color:var(--amber-ink)">Known uncertainty</b><span><b>${esc(UNCERTAIN[r.fw].issue)}</b><br>${esc(UNCERTAIN[r.fw].detail)}<br>${UNCERTAIN[r.fw].sources.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} \u2197</a>`).join("<br>")}</span></div>`
+    : "";
+  const ver = VERIFIED[r.fw]
+    ? `<div class="field"><b>Fact verification</b><span>Re-checked against a primary or competent-authority source on ${esc(VERIFIED[r.fw].on)} — <a href="${esc(VERIFIED[r.fw].url)}" target="_blank" rel="noopener">source \u2197</a>.</span></div>`
+    : `<div class="field"><b>Fact verification</b><span><b>Not re-verified.</b> This instrument carries the 20 September 2026 snapshot and was not re-checked against a source. Confirm against the applicable law before relying on it.</span></div>`;
   return `<div class="field"><b>Scope relation</b><span>${scopeSymbols[r.scopeRel]} &nbsp; ${conf}</span></div>
     <div class="field"><b>Shared scope</b><span>${r.shared}</span></div>
     <div class="field"><b>ESRS-only</b><span>${r.esrsOnly}</span></div>
     <div class="field"><b>Framework-only (additionality)</b><span>${r.fwOnly}</span></div>
-    <div class="field"><b>Scope-comparison source</b><span>${r.scopeCiteUrl?`<a href="${r.scopeCiteUrl}" target="_blank" rel="noopener">${r.scopeCiteLabel} ↗</a>`:r.scopeCiteLabel}</span></div>
-    ${r.vintage==="set1"?`<div class="field"><b>Datapoint vintage</b><span>Written against <b>ESRS Set 1</b> (Delegated Regulation (EU) 2023/2772). The revised ESRS adopted 3 Jul 2026 replace Annexes I and II of that Regulation in full, cutting mandatory datapoints by 61% (about 1,000 to about 320) and removing every voluntary "may disclose" datapoint, roughly 70% in total. They apply to financial years beginning on or after 1 Jan 2027, with voluntary early application for FY2026. Until the act clears its two-month scrutiny period and is published, <b>Set 1 remains the legal baseline</b>. Module structure is unchanged, so the connection itself holds; the "ESRS-only" text above may list datapoints that fall away.${PHASEIN[r.esrs]?` <b>Phase-in:</b> ${esc(PHASEIN[r.esrs])}`:""}</span></div>
-    ${r.vintage==="set1"&&hasDrRef(r)?`<div class="field"><b>Set 1 DR references</b><span>The text above cites specific disclosure requirements using <b>ESRS Set 1 numbering</b>, and the revised standard renumbered some of them. Confirmed from the adopted act: gross Scope 1, 2 and 3 GHG emissions moved from E1-6 to <b>E1-8</b>, and anticipated climate financial effects from E1-9 to <b>E1-11</b>. Other citations here have not been re-resolved against the revised topical standards, so check any DR number against the current text before relying on it.</span></div>`:""}`:""}`;
+    <div class="field"><b>Scope-comparison source</b><span>${r.scopeCiteUrl?`<a href="${r.scopeCiteUrl}" target="_blank" rel="noopener">${r.scopeCiteLabel} \u2197</a>`:r.scopeCiteLabel}</span></div>
+    ${vintage}${drRef}${unc}${ver}`;
 }
+
 const coreFields = r => `<div class="field"><b>Threshold</b><span>${r.threshold}</span></div>
   <div class="field"><b>Reason</b><span>${r.reason}</span></div>
   <div class="field"><b>Submitted to</b><span>${r.submitted}</span></div>
@@ -3696,7 +3847,7 @@ const coreFields = r => `<div class="field"><b>Threshold</b><span>${r.threshold}
 function viaLine(parts){
   if(!derivedSpine()) return "";
   const v=[...new Set(parts.map(p=>p.via))];
-  return `<div class="field"><b>Bridged via</b><span>ESRS ${v.map(id=>`${modOf(id).code} — ${modOf(id).name}`).join("; ")}. The fields below compare ${v.length>1?"each of those modules":"that module"} with this requirement.</span></div>`;
+  return `<div class="field"><b>Bridged via</b><span>ESRS ${v.map(id=>`${modOf(id).code} — ${modName(modOf(id))}`).join("; ")}. The fields below compare ${v.length>1?"each of those modules":"that module"} with this requirement.</span></div>`;
 }
 function partBlock(parts){
   const many = parts.length>1;
@@ -3706,7 +3857,7 @@ function showDetailForModule(id){
   const m=moduleOf(id), cs=conns().filter(c=>c.sm===id&&connVisible(c));
   const order=j=>shownJur().indexOf(j);
   cs.sort((a,b)=>order(frameworks[b.fw].j)-order(frameworks[a.fw].j));
-  $("dtitle").textContent=`${m.code}${m.code===m.name?"":" — "+m.name}`;
+  $("dtitle").textContent=`${m.code}${m.code===modName(m)?"":" — "+modName(m)}`;
   $("dmeta").innerHTML=`<div class="dmeta">
     <b>Axis</b><span>${esc(spineDef().label)}${derivedSpine()?` · ${esc(m.pillar)}`:""}</span>
     ${derivedSpine()?`<b>Bridged via</b><span>ESRS ${m.esrs.map(e=>modOf(e).code).join(", ")||"— nothing in this map maps to this module"}. ${esc(spineDef().bridge)}</span>`:""}
@@ -3731,7 +3882,7 @@ function showDetailForFramework(id){
     ${ev?`<b>Your entity</b><span>${esc(ev.why)}</span>`:""}
     <b>Compared against</b><span>${esc(spineDef().label)}${derivedSpine()?`. ${esc(spineDef().bridge)}`:""}</span></div>`;
   $("drows").innerHTML=cs.map(c=>{const m=moduleOf(c.sm);
-    return `<div class="drow"><div><div class="fwname">${esc(m.code)}${m.code===m.name?"":" — "+esc(m.name)}</div><div class="meta">${esc(m.pillar)}</div><div style="margin-top:6px">${statusTag(connStatus(c))}</div></div>
+    return `<div class="drow"><div><div class="fwname">${esc(m.code)}${m.code===modName(m)?"":" — "+esc(modName(m))}</div><div class="meta">${esc(m.pillar)}</div><div style="margin-top:6px">${statusTag(connStatus(c))}</div></div>
       <div>${viaLine(c.parts)}${partBlock(c.parts)}</div></div>`;}).join("");
   $("detail").classList.add("show");
 }
@@ -3843,7 +3994,19 @@ function renderTable(){
     return true;
   });
   LAST_TABLE = list;
-  $("tcount").textContent=`${list.length} of ${flat.length} rows`;
+  // A search that matches nothing on the rails currently shown usually means the
+  // row exists under another jurisdiction, not that the data is missing. Say so.
+  let hint="";
+  if(!list.length && q && fj==="__shown"){
+    const elsewhere=flat.filter(x=>{
+      const f=frameworks[x.fw], mt=fwMeta[x.fw], m=moduleOf(x.sm), r=x.r;
+      const hay=`${m.code} ${m.name} ${m.pillar} ${x.via?modOf(x.via).code:""} ${f.name} ${f.full} ${r.threshold} ${r.reason} ${r.submitted} ${r.shared} ${r.esrsOnly} ${r.fwOnly} ${mt.region||""}`.toLowerCase();
+      return hay.includes(q);
+    });
+    const jurs=[...new Set(elsewhere.map(x=>JUR[frameworks[x.fw].j].name))];
+    if(elsewhere.length) hint = ` — ${elsewhere.length} match${elsewhere.length>1?"es":""} in ${jurs.join(", ")}; switch the jurisdiction filter to "All jurisdictions" to see them`;
+  }
+  $("tcount").textContent=`${list.length} of ${flat.length} rows${hint}`;
   $("tbody").innerHTML=list.map(x=>{
     const m=moduleOf(x.sm), f=frameworks[x.fw], mt=fwMeta[x.fw], ev=evalApp(x.fw), r=x.r;
     const stL=r.status==="mand"?"Mandatory":r.status==="pend"?"Pending":"Voluntary";
@@ -3902,6 +4065,8 @@ function exportTable(){
       shared:r.shared, esrs_only:r.esrsOnly, framework_only:r.fwOnly,
       datapoint_vintage: r.vintage==="set1" ? "ESRS Set 1 (2023/2772)" : "authored 2026",
       esrs2026_phase_in: PHASEIN[r.esrs] || "none",
+      fact_verification: VERIFIED[x.fw] ? `re-checked ${VERIFIED[x.fw].on}` : "not re-verified — 20 Sep 2026 snapshot",
+      known_uncertainty: UNCERTAIN[x.fw] ? UNCERTAIN[x.fw].issue : "none recorded",
       cites_set1_dr_numbering: (r.vintage==="set1" && hasDrRef(r)) ? "yes — check DR numbers against the revised standard" : "no",
       citation:r.scopeCiteLabel, citation_url:r.scopeCiteUrl||""};
   });
