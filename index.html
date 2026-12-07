@@ -241,7 +241,7 @@
       <div class="sub">How each ESRS module bonds to national, regional and voluntary requirements in Germany, Austria, Switzerland, France, Spain, Italy, Poland and the Netherlands. Pick a country, add a second to compare, and describe the reporting entity to see what applies to it.</div>
     </div>
     <div class="snap-tag">
-      <b>Snapshot 20 Sep 2026</b>, pending transposition statuses for Germany, the Netherlands and Spain re-verified 21 Sep 2026 (all unchanged). Omnibus I (Directive (EU) 2026/470) in force since 18 Mar 2026. Revised ESRS and the voluntary standard adopted 3 Jul 2026, in scrutiny. National transposition of the new scope is due by 19 Mar 2027.
+      <b>Build V1.2 · 7 Dec 2026.</b> <b>Snapshot 20 Sep 2026</b>, pending transposition statuses for Germany, the Netherlands and Spain re-verified 21 Sep 2026 (all unchanged). Omnibus I (Directive (EU) 2026/470) in force since 18 Mar 2026. Revised ESRS and the voluntary standard adopted 3 Jul 2026, in scrutiny. National transposition of the new scope is due by 19 Mar 2027.
     </div>
   </header>
 
@@ -287,6 +287,7 @@
     <div class="grp"><span class="sym" style="border:1.4px solid var(--text);border-radius:9px;padding:1px 7px;">=</span> solid: authored relation, stated directly against that ESRS module</div>
     <div class="grp"><span class="sym" style="border:1.4px dashed var(--amber-ink);color:var(--amber-ink);border-radius:9px;padding:1px 7px;">=</span> <span style="color:var(--amber-ink)">dashed: derived, or authored but reasoned rather than officially mapped</span></div>
     <div class="grp"><span class="rtag via" style="display:inline-block">via E1</span> in a card: the ESRS module this connection bridges through</div>
+    <div class="grp">On any axis other than ESRS, a heavier line means the instrument reaches more of the ESRS modules that axis module spans</div>
   </div>
 
   <div class="filterpanel" id="filterpanel">
@@ -357,6 +358,13 @@
   </div>
 
   <footer class="note">
+    <b>What changed in V1.2 (7 Dec 2026).</b>
+    <ul>
+      <li><b>Relations made consistent with their own evidence.</b> Narrower means a subset: nothing on the instrument's side that ESRS lacks. In 94 rows the relation contradicted the row's own ESRS-only and framework-only fields. Those relations are now recomputed from the two fields (92 from narrower to partial, 2 from broader to partial). The asserted value is kept and shown beside the corrected one, in the detail panel, the table and every export. 17 narrower rows remain marked "relation under review" because their own text mentions a permit, register or filing while their framework-only field is empty.</li>
+      <li><b>No single-node axes remain.</b> EU ETS, IED, IEPR, PPWR, Pay Transparency, Whistleblower, CRR Pillar 3, the Benchmark Regulation, the Climate Law and SBTi are broken into their own articles or requirements. Every bridge is a reasoned reading. Obligations with no ESRS counterpart are shown greyed, and where an obligation points to a module the data does not yet connect, the open question is stated instead of a link.</li>
+      <li><b>Lines on a non-ESRS axis are weighted.</b> Line weight, the tooltip, the table and the exports carry how many of the ESRS modules an axis module spans the instrument reaches. On the ESRS axis a connection is still present or absent; a finer measure needs requirement-level data.</li>
+      <li>Not changed: comparisons on other axes still travel through ESRS, because no direct framework-to-framework mappings have been loaded.</li>
+    </ul>
     <b>What changed from the DACH version.</b>
     <ul>
       <li>Five countries added (France, Spain, Italy, Poland, Netherlands) at the same depth as Germany. Austria and Switzerland were brought up to that depth: energy, water, waste, pay and whistleblowing instruments were missing.</li>
@@ -369,7 +377,7 @@
     <br><br>
     <b>How the other axes work.</b> Every connection in the data is stated against an ESRS module, so choosing another framework as the axis bridges through ESRS: spine module → ESRS module → requirement. Each line carries the ESRS module it travels through, and the detail panel names it. The GRI and IFRS S1/S2 bridges follow the published EFRAG interoperability documents; the rest are reasoned readings of each framework's own structure. A module with nothing under it is shown greyed rather than hidden, because a gap is worth seeing.
     <br><br>
-    <b>Limits.</b> The "ESRS-only" column in the original 76 rows describes ESRS Set 1 (Delegated Regulation (EU) 2023/2772). The revised ESRS adopted on 3 Jul 2026 cut about 61% of datapoints and apply from FY2027, so some items listed there will fall away; module structure is unchanged. Datapoint references use Set 1 numbering. All new national rows are marked "reasoned" because no official mapping to ESRS exists for them. Where no stable deep link to a statute could be confirmed, the link goes to the official register or authority portal. NACE sections follow Rev. 2.1, where finance is section L and real estate M. This is a mapping tool, not legal advice: check each threshold and date against the official source before relying on it for a filing decision.
+    <b>Limits.</b> The "ESRS-only" column in the 111 rows authored against ESRS Set 1 describes that version (Delegated Regulation (EU) 2023/2772). The revised ESRS adopted on 3 Jul 2026 cut about 61% of datapoints and apply from FY2027, so some items listed there will fall away; module structure is unchanged. Datapoint references use Set 1 numbering. All new national rows are marked "reasoned" because no official mapping to ESRS exists for them. Where no stable deep link to a statute could be confirmed, the link goes to the official register or authority portal. NACE sections follow Rev. 2.1, where finance is section L and real estate M. This is a mapping tool, not legal advice: check each threshold and date against the official source before relying on it for a filing decision.
   </footer>
 </div>
 
@@ -1853,6 +1861,20 @@ const LEGAL_GROUPS = [
 ];
 const legalGroupOf = axisId => (LEGAL_GROUPS.find(g => g.members.includes(axisId)) || {key:"other"}).key;
 
+// ======================================================================
+// Instruments that are NOT comparison axes.
+//
+// An axis is something you compare other instruments against. That only
+// works where the instrument has operative content of its own. The CSRD
+// does not: Art. 19a requires reporting "in accordance with the
+// sustainability reporting standards", so its operative content IS the
+// ESRS. An axis for it would ask the same question as the ESRS axis with
+// one extra hop, and any bridge set that avoided contradicting the CSRD
+// card's own reach would necessarily reproduce all eleven ESRS modules.
+// It remains an instrument card on the EU rail, where it belongs.
+// ======================================================================
+const NOT_AN_AXIS = new Set(["csrd"]);
+
 // NACE division hints, generated — one entry per instrument.
 // divs: NACE Rev. 2.1 divisions the instrument's own scope text reaches.
 // v: verified | partial | reasoned.  src: basis.  url: source document, where checked.
@@ -3168,8 +3190,8 @@ const M = (id,code,name,pillar,esrs,v,n)=>({id,code,name,pillar,esrs,v:v||"reaso
 
 const SPINES = {
   esrs:{
-    label:"ESRS / CSRD", native:true, self:[],
-    full:"European Sustainability Reporting Standards — the topical architecture of the CSRD sustainability statement.",
+    label:"ESRS", native:true, self:[],
+    full:"European Sustainability Reporting Standards — Commission Delegated Regulation (EU) 2023/2772, revised by C(2026) 5010. The ESRS are the technical standards; the CSRD (Directive (EU) 2022/2464) is the separate instrument that requires their use, and appears in this list under EU directives.",
     bridge:"Every connection in this map is stated directly against an ESRS module."
   },
 
@@ -3426,7 +3448,602 @@ const SPINE_ORDER = ["esrs","gri","issb","vsme","csddd","tcfd","tnfd","cdp","oec
     m("tax_safe","Art. 18","Minimum safeguards","Screening",["s1","s2","g1"],"Art. 18 requires alignment with the OECD Guidelines and the UN Guiding Principles."),
     m("tax_kpi","Art. 8","Turnover, CapEx and OpEx KPIs","Reporting",["esrs2","e1"],"Art. 8 and its delegated act require the three KPIs with the prescribed templates.")
   ]);
+
+
 })();
+
+const RECONCILE_DROPPED = [];
+
+// ======================================================================
+// RECONCILIATION — resolves the 13 cases where leg A (instrument x ESRS)
+// and leg B (axis module -> ESRS) described the same instrument's reach
+// differently.
+//
+// Three distinct causes, three distinct remedies:
+//
+//   1. IDENTITY. An axis's `self` card is sometimes a SUBSET of the axis,
+//      not the whole of it: the GRI axis is 33 standards, the card is GRI
+//      305 alone. Comparing the card against the whole axis was never the
+//      right test. `selfModules` records which modules a card actually
+//      corresponds to, so the comparison is like for like.
+//
+//   2. LEG A UNDERSTATED. Where an instrument genuinely imposes a duty an
+//      ESRS module covers, but no row asserted it. Rows are added.
+//
+//   3. LEG B OVERREACHED. Where a bridge claimed an ESRS module the
+//      instrument does not actually engage. Bridges are trimmed.
+//
+// The rule applied consistently for the contested ESRS 2 links: an ESRS 2
+// bridge is genuine where the instrument requires a due-diligence process,
+// policy or public statement that an ESRS 2 general disclosure would
+// describe (CSDDD, EUDR, Battery, Taxonomy); it is not genuine where the
+// obligation is an administrative or customs filing that no sustainability
+// statement carries (CBAM, EED).
+// ======================================================================
+(function(){
+
+  // ---- 1. IDENTITY: which modules each self-card actually corresponds to ----
+  SPINES.gri.selfModules  = {gri305:["gri_305"]};                 // card is GRI 305 alone
+  SPINES.issb.selfModules = {issbs2:["s2g","s2s","s2r","s2m"]};   // card is IFRS S2, not S1+S2
+  SPINES.cdp.selfModules  = {cdp:["cclim"]};                      // card is the Climate Change questionnaire
+
+  // ---- 3. LEG B OVERREACHED: trim bridges that are not genuine ----
+  const trim = (axis, moduleId, drop) => {
+    const m=(SPINES[axis].modules||[]).find(x=>x.id===moduleId); if(!m) return;
+    m.esrs = m.esrs.filter(e=>e!==drop);
+    m.n = (m.n||"") + ` Reconciled 21 Sep 2026: ESRS ${drop==="esrs2"?"2":drop.toUpperCase()} bridge removed — the obligation is an administrative filing, not a disclosure an ESRS general requirement carries.`;
+  };
+  trim("cbam","cbam_auth","esrs2");
+  trim("cbam","cbam_decl","esrs2");
+  trim("cbam","cbam_verif","esrs2");
+  trim("eed","eed_plan","esrs2");
+  trim("eed","eed_notify","esrs2");
+  trim("reach","reach_art","e5");
+
+  // battery: the passport carries consumer information, which leg A already
+  // asserted as S4 and the module list omitted. Added rather than removed.
+  (function(){
+    const m=(SPINES.battery.modules||[]).find(x=>x.id==="bat_pass");
+    if(m){ m.esrs=["e5","s4"];
+      m.n="Art. 77 requires a digital battery passport per battery placed on the market from 2027. Reconciled 21 Sep 2026: S4 added — the passport is the consumer-facing information channel, which leg A already recorded. ESRS 2 removed as an overreach."; }
+  })();
+
+  // ---- 2. LEG A UNDERSTATED: add the rows that were missing ----
+  const add = (esrs, fw, status, rel, shared, esrsOnly, fwOnly, why) => {
+    if(rows.some(r=>r.fw===fw && r.esrs===esrs)) return;
+    const f=frameworks[fw], m=modules.find(x=>x.id===esrs);
+    rows.push({
+      esrs, fw, status, scopeRel:"narrower", scopeConf:"moderate",
+      threshold:(rows.find(r=>r.fw===fw)||{}).threshold || "As for this instrument's other connections.",
+      reason:(rows.find(r=>r.fw===fw)||{}).reason || "",
+      submitted:(rows.find(r=>r.fw===fw)||{}).submitted || "",
+      rel, shared, esrsOnly, fwOnly,
+      vintage:"2026",
+      scopeCiteLabel:`Own comparative reading of ${f.name} against ESRS ${m.code} — added 21 Sep 2026 to reconcile with this instrument's own module structure. ${why}`,
+      scopeCiteUrl:f.url
+    });
+  };
+
+  add("e2","gri305","vol","GRI 305-6 and 305-7 cover ozone-depleting substances, NOx and SOx.",
+      "Air pollutant emissions other than greenhouse gases.","The rest of E2: water, soil and substances of concern.",
+      "None.","Confirmed by the GRI–ESRS Interoperability Index, which maps 305-6 and 305-7 to E2.");
+
+  add("esrs2","issbs2","vol","IFRS S2 climate governance and risk management sit in ESRS 2 GOV-1 and IRO-1.",
+      "Governance of climate-related risks, and the process for identifying them.","The rest of ESRS 2, which is not climate-specific.",
+      "None.","Confirmed by the ESRS–ISSB Interoperability Guidance.");
+
+  ["e2","e3","e5","esrs2"].forEach(function(e){
+    const t={e2:["Pollution of air, water and soil as a driver of nature loss.","The rest of E2."],
+             e3:["Water use and water-related dependencies.","The rest of E3, including marine resources."],
+             e5:["Resource use as a pressure on nature.","The rest of E5, including circular-economy targets."],
+             esrs2:["Governance of nature-related issues and the process for identifying them.","The rest of ESRS 2, which is not nature-specific."]}[e];
+    add(e,"tnfd","vol","TNFD's LEAP approach and metrics reach beyond biodiversity alone.",t[0],t[1],"None.",
+        "TNFD Pillars 2 and 4 address pollution, water and resource use as nature drivers; Pillar 1 addresses governance.");
+  });
+
+  [["esrs2","The due-diligence policy and the public statement required by Arts. 7 and 16.","The rest of ESRS 2."],
+   ["e2","Pollution among the adverse environmental impacts in the Annex, Part II.","The rest of E2."],
+   ["e4","Biodiversity loss among the adverse environmental impacts in the Annex, Part II.","The rest of E4."],
+   ["s1","Own workforce, reached through stakeholder engagement and the complaints procedure in Arts. 13 and 14.","The rest of S1."]
+  ].forEach(function(x){
+    add(x[0],"csddd","pend","The CSDDD cycle covers environmental and own-workforce impacts, not only value-chain social ones.",
+        x[1],x[2],"None.","Annex Part II lists environmental impacts; Arts. 13-14 reach own workforce.");
+  });
+
+  add("esrs2","eudr","mand","The due-diligence system and statement required by Arts. 4 and 10.",
+      "The due-diligence process, its risk assessment and the public statement.","The rest of ESRS 2.",
+      "None.","Applying the due-diligence rule: an ESRS 2 general disclosure would describe this process.");
+
+  [["e1","The carbon footprint declaration required by Art. 7."],
+   ["s3","Affected communities reached by the supply-chain due diligence in Arts. 48-53."],
+   ["g1","Business conduct within the same due-diligence obligation."],
+   ["esrs2","The due-diligence policy itself, which an ESRS 2 general disclosure would describe."]
+  ].forEach(function(x){
+    add(x[0],"battery","mand","The Battery Regulation reaches beyond circularity into climate, social and conduct duties.",
+        x[1],"The rest of that module.","None.","Arts. 7 and 48-53 impose duties outside E5 alone.");
+  });
+
+  [["esrs2","The Art. 8 KPIs are disclosed within the sustainability statement."],
+   ["s1","Minimum safeguards under Art. 18 require alignment with the OECD Guidelines and the UNGPs."],
+   ["s2","Minimum safeguards reach value-chain workers."],
+   ["g1","Minimum safeguards cover bribery, corruption and fair competition."]
+  ].forEach(function(x){
+    add(x[0],"taxonomy","mand","Alignment is not only environmental: Art. 18 makes social and conduct safeguards a condition.",
+        x[1],"The rest of that module.","None.","Art. 18 minimum safeguards; Art. 8 KPI disclosure.");
+  });
+
+
+  // ---- 3b. LEG B INCOMPLETE: extend bridges the instrument genuinely reaches ----
+  (function(){
+    const bd=(SPINES.battery.modules||[]).find(x=>x.id==="bat_dd");
+    if(bd){ bd.esrs=["s2","s3","g1","esrs2"];
+      bd.n="Arts. 48-53 require a due-diligence policy on cobalt, lithium, nickel and natural graphite, third-party verified. Reconciled 21 Sep 2026: ESRS 2 added — the due-diligence policy itself is what an ESRS 2 general disclosure describes, applying the same rule used for the CSDDD and the EUDR."; }
+    const pai=(SPINES.sfdr.modules||[]).find(x=>x.id==="sfdr_pai");
+    if(pai){ pai.esrs=["e1","e2","e3","e4","e5","s1","s2","s3"];
+      pai.n="Art. 4 and the RTS Annex I table of mandatory PAI indicators. Reconciled 21 Sep 2026: E5, S2 and S3 added — Annex I covers hazardous waste (E5) and the UNGC/OECD compliance and human-rights indicators that reach value-chain workers (S2) and affected communities (S3)."; }
+  })();
+
+
+  // ---- 4. LABEL MERGING TWO LEGAL FORMS ----
+  // "DCGK + §289f/315d HGB" merges a comply-or-explain code with a statutory
+  // disclosure duty and marked the whole card voluntary. The Erklärung zur
+  // Unternehmensführung under §289f/315d HGB is mandatory for listed stock
+  // corporations; only the Code's recommendations are comply-or-explain.
+  rows.filter(r=>r.fw==="dcgk").forEach(r=>{
+    r.status="mand";
+    r.threshold="Two duties in one card, with different legal force. The Erklärung zur Unternehmensführung under §289f HGB (and §315d for groups) is MANDATORY for listed stock corporations and must be published. The Deutscher Corporate Governance Kodex itself is comply-or-explain: §161 AktG requires an annual declaration of conformity stating which recommendations were not followed and why, so the declaration is compulsory while adherence to any given recommendation is not.";
+    r.scopeCiteLabel = r.scopeCiteLabel + " Status corrected 21 Sep 2026: recorded as voluntary, which understated the statutory half of this card.";
+  });
+
+  // ---- 2b. LEG A OVERSTATED: remove rows the instrument's own structure does not support ----
+  const drop = (fw, esrs, why) => {
+    const i=rows.findIndex(r=>r.fw===fw && r.esrs===esrs);
+    if(i>=0){ RECONCILE_DROPPED.push({fw, esrs:modules.find(m=>m.id===esrs).code, why}); rows.splice(i,1); }
+  };
+  drop("vsme","s4","VSME's published modules B1-B11 and C1-C9 contain no consumer or end-user module; the S4 row was not supported by the standard's own structure.");
+  drop("sfdr","s4","No principal adverse impact indicator in Annex I addresses consumers or end-users; the S4 row was not supported by the regulation's own indicator set.");
+})();
+
+
+// ======================================================================
+// COVERAGE — was this instrument considered against all eleven ESRS
+// modules, or was one mapped and the rest never examined?
+//
+// Until now nothing distinguished the two, so a single connection could
+// mean either "this instrument genuinely touches one topic" or "nobody
+// looked". Every instrument connected to exactly one module has now been
+// read against its own subject matter and assigned one of:
+//
+//   checked-single   all eleven considered; the instrument's own subject
+//                    matter confines it to the one module recorded
+//   review           a specific, nameable second module is plausible and
+//                    is stated; not asserted without a source
+//
+// Instruments already connected to more than one module are marked
+// multi automatically and are not part of this exercise.
+// ======================================================================
+const COVERAGE_REVIEW = {
+  // PRTR-type registers: pollutant releases are E2, but every PRTR regime
+  // also collects OFF-SITE TRANSFERS OF WASTE, which is E5 territory.
+  bimschg:   "Does the PRTR return's off-site waste transfer data bring this within E5 as well as E2?",
+  iepr:      "Reg. (EU) 2024/1244 covers releases and transfers; transfers of waste point to E5 alongside E2.",
+  es_prtr:   "RD 508/2007 Annex I collects off-site waste transfers — E5 as well as E2?",
+  it_tua:    "The MUD/PRTR declaration covers waste transfers — E5 as well as E2?",
+  pl_oplaty: "The environmental-fee statement covers waste placed in the environment — E5 as well as E2?",
+
+  // Water regimes: abstraction is E3, but the discharge and pollution
+  // components of the same regime are pollution of water, which is E2.
+  fr_agences_eau:  "The redevance pollution component charges non-domestic discharges — E2 as well as E3?",
+  nl_waterschap:   "The zuiveringsheffing is levied on pollution units discharged — E2 as well as E3?",
+  at_wrg:          "Water-rights consents cover discharge as well as abstraction — E2 as well as E3?",
+  es_aguas:        "Discharge authorisations under the Ley de Aguas — E2 as well as E3?",
+  whg:             "WHG permits cover discharges to water as well as abstraction — E2 as well as E3?",
+  it_acque:        "Part III of D.Lgs. 152/2006 covers discharges as well as concessions — E2 as well as E3?",
+  pl_wodne:        "Water-law permits cover discharge as well as abstraction — E2 as well as E3?",
+
+  // Whistleblowing: recorded against G1 business conduct, but the channel
+  // is also a route for own-workforce concerns, which ESRS S1 addresses.
+  at_hschg:          "ESRS S1 requires channels for own workers to raise concerns — S1 as well as G1?",
+  es_ley2_2023:      "Same question: is the internal reporting channel an S1 matter as well as G1?",
+  it_whistle:        "Same question for the D.Lgs. 24/2023 internal channel.",
+  pl_sygnalisci:     "Same question for the Polish internal procedure.",
+  nl_klokkenluiders: "Same question for the Dutch internal procedure.",
+
+  // Governance codes: recorded against G1, but board composition and
+  // diversity disclosures are ESRS 2 GOV-1 content.
+  ugb: "Board composition and diversity in the governance report are ESRS 2 GOV-1 content — ESRS 2 as well as G1?",
+  six: "Same question for the SIX Corporate Governance Directive.",
+
+  // Two further specific cases.
+  nl_natuur: "Nitrogen deposition is an air pollutant as well as a nature pressure — E2 as well as E4?",
+  sbti:      "SBTi FLAG targets cover forest, land and agriculture — E4 as well as E1?",
+  co964j:    "Conflict-minerals due diligence reaches affected communities and business conduct — S3 and G1 as well as S2?"
+};
+
+function coverageOf(fw){
+  const n = new Set(rows.filter(r => r.fw === fw).map(r => r.esrs)).size;
+  if (n > 1) return {v:"multi", n};
+  if (COVERAGE_REVIEW[fw]) return {v:"review", n, q:COVERAGE_REVIEW[fw]};
+  return {v:"checked-single", n};
+}
+const COVERAGE_LABEL = {
+  multi:          "Connected to more than one ESRS module.",
+  "checked-single":"All eleven ESRS modules were considered. This instrument's own subject matter confines it to the single module recorded.",
+  review:         "One module recorded, and a specific second module is plausible. Stated rather than asserted, because it has not been verified against a source."
+};
+
+
+// ======================================================================
+// ELEMENT LAYER — PROTOTYPE, two ESRS modules and one instrument only.
+//
+// Everywhere else in this dataset a scope relation is ASSERTED: a human
+// judged that an instrument covers less, more, part or the same ground as
+// an ESRS module. Nothing underneath can confirm or refute it.
+//
+// Here the relation is COMPUTED. Both sides are decomposed into their own
+// published requirements, a crosswalk records which instrument element
+// satisfies which ESRS element, and the relation falls out of set
+// membership:
+//
+//   esrsOnly = ESRS elements no instrument element satisfies
+//   fwOnly   = instrument elements no ESRS element covers
+//
+//   esrsOnly empty, fwOnly empty  -> co-extensive
+//   esrsOnly full,  fwOnly empty  -> narrower   (instrument is a subset)
+//   esrsOnly empty, fwOnly full   -> broader
+//   both full                     -> partial    (each has ground the other lacks)
+//
+// Scope of the prototype: ESRS E4 and ESRS S3 against the EUDR. Chosen
+// because the EUDR was named as the traceability case and because both
+// sides have a published, enumerable structure.
+// ======================================================================
+const ELEMENTS = {
+  // ESRS E4, disclosure requirements as published in Delegated Regulation
+  // (EU) 2023/2772. The 2025/2026 revision renames E4-5 and drops E4-6;
+  // noted rather than applied, since the revision is still in scrutiny.
+  e4: {
+    source:"https://www.efrag.org/sites/default/files/sites/webpublishing/SiteAssets/11%20Draft%20ESRS%20E4%20Biodiversity%20and%20ecosystems%20November%202022.pdf",
+    items:[
+      ["E4-1","Transition plan and consideration of biodiversity in strategy and business model"],
+      ["E4 SBM-3","Material impacts, risks and opportunities and their interaction with strategy"],
+      ["E4 IRO-1","Processes to identify and assess material biodiversity impacts, risks, dependencies and opportunities"],
+      ["E4-2","Policies related to biodiversity and ecosystems"],
+      ["E4-3","Actions and resources related to biodiversity and ecosystems"],
+      ["E4-4","Targets related to biodiversity and ecosystems"],
+      ["E4-5","Impact metrics related to biodiversity and ecosystems change"],
+      ["E4-6","Anticipated financial effects from biodiversity-related risks and opportunities"]
+    ]},
+  s3: {
+    source:"https://www.efrag.org/sites/default/files/sites/webpublishing/SiteAssets/ESRS%20S3%20Affected%20communities.pdf",
+    items:[
+      ["S3 SBM-3","Material impacts, risks and opportunities and their interaction with strategy"],
+      ["S3-1","Policies related to affected communities"],
+      ["S3-2","Processes for engaging with affected communities about impacts"],
+      ["S3-3","Processes to remediate negative impacts and channels to raise concerns"],
+      ["S3-4","Taking action on material impacts, and approaches to managing material risks"],
+      ["S3-5","Targets related to managing material negative impacts and advancing positive impacts"]
+    ]}
+};
+
+// EUDR obligations, as enumerated from the regulation's own articles.
+const INSTRUMENT_ELEMENTS = {};
+const EUDR_ELEMENTS = [
+  ["Art. 2","Relevant commodities and products, and the definition of deforestation-free"],
+  ["Art. 4","Due diligence statement submitted through the information system before placing on the market"],
+  ["Art. 9","Information requirements: geolocation of every plot, supplier data, quantity, kept five years"],
+  ["Art. 10","Risk assessment against country benchmarking, indigenous presence, corruption prevalence"],
+  ["Art. 11","Risk mitigation until risk is negligible, incl. independent audits and supplier capacity building"],
+  ["Art. 12","Establish, document and annually review a due diligence system"]
+];
+
+// Crosswalk: instrument element -> ESRS elements it satisfies, wholly or partly.
+// Absence of an entry is itself a finding, not an oversight.
+const CROSSWALK = {
+  e4: {
+    "Art. 10":["E4 IRO-1"],
+    "Art. 11":["E4-3"],
+    "Art. 12":["E4-2"],
+    "Art. 9": ["E4-5"]
+  },
+  s3: {
+    "Art. 10":["S3 SBM-3","S3-2"],
+    "Art. 11":["S3-4"],
+    "Art. 12":["S3-1"]
+  }
+};
+
+// --- pass E: two further instruments, both carrying their own filing duty ---
+ELEMENTS.e2 = {
+  source:"https://www.efrag.org/sites/default/files/media/document/2024-08/ESRS%20E2%20Delegated-act-2023-5303-annex-1_en.pdf",
+  items:[
+    ["E2 SBM-3","Material impacts, risks and opportunities and their interaction with strategy"],
+    ["E2 IRO-1","Processes to identify and assess material pollution-related impacts, risks and opportunities"],
+    ["E2-1","Policies related to pollution"],
+    ["E2-2","Actions and resources related to pollution"],
+    ["E2-3","Targets related to pollution"],
+    ["E2-4","Pollution of air, water and soil"],
+    ["E2-5","Substances of concern and substances of very high concern"],
+    ["E2-6","Anticipated financial effects from pollution-related impacts, risks and opportunities"]
+  ]};
+ELEMENTS.e3 = {
+  source:"https://www.efrag.org/sites/default/files/media/document/2024-08/ESRS%20E3%20Delegated-act-2023-5303-annex-1_en.pdf",
+  items:[
+    ["E3 SBM-3","Material impacts, risks and opportunities and their interaction with strategy"],
+    ["E3 IRO-1","Processes to identify and assess material water and marine resource impacts"],
+    ["E3-1","Policies related to water and marine resources"],
+    ["E3-2","Actions and resources related to water and marine resources"],
+    ["E3-3","Targets related to water and marine resources"],
+    ["E3-4","Water consumption, withdrawals and discharges"],
+    ["E3-5","Anticipated financial effects from water and marine resource-related impacts"]
+  ]};
+
+INSTRUMENT_ELEMENTS.bimschg = {
+  label:"BImSchG / PRTR",
+  items:[
+    ["§4/§6","Permit (Genehmigung) required before operating an installation listed in the 4. BImSchV"],
+    ["§5","Operator duties: best available techniques and compliance with emission limit values"],
+    ["§27","Emissionserklärung — periodic declaration of emissions to the competent authority"],
+    ["§31","PRTR return: pollutant releases AND off-site transfers of waste and waste water"],
+    ["§52","Monitoring and measurement duties, and reporting results to the authority"],
+    ["§53-58","Appointment of an Immissionsschutzbeauftragter"]
+  ]};
+INSTRUMENT_ELEMENTS.whg = {
+  label:"WHG",
+  items:[
+    ["§8/§9","Erlaubnis or Bewilligung required before any use of a body of water"],
+    ["§46","Rules on groundwater abstraction"],
+    ["§57","Requirements for discharging waste water into a body of water"],
+    ["§61","Self-monitoring of discharges, with records kept and made available to the authority"]
+  ]};
+
+CROSSWALK.e2_bimschg = {
+  "§5":["E2-2"], "§27":["E2-4"], "§31":["E2-4"], "§52":["E2-4"]
+  // §4/§6 permit and §53-58 officer have no E2 disclosure counterpart
+};
+CROSSWALK.e3_whg = {
+  "§46":["E3-4"], "§61":["E3-4"], "§57":["E3-2"]
+  // §8/§9 permit has no E3 disclosure counterpart
+};
+
+function computeFor(modId, instId, crosswalkKey){
+  const esrsItems = ELEMENTS[modId].items.map(x=>x[0]);
+  const instItems = INSTRUMENT_ELEMENTS[instId].items.map(x=>x[0]);
+  const cw = CROSSWALK[crosswalkKey] || {};
+  const matched = new Set();
+  Object.values(cw).forEach(a=>a.forEach(x=>matched.add(x)));
+  const esrsOnly = esrsItems.filter(x=>!matched.has(x));
+  const fwOnly   = instItems.filter(x=>!cw[x] || !cw[x].length);
+  const r = (!esrsOnly.length && !fwOnly.length) ? "coext"
+          : (esrsOnly.length && !fwOnly.length)  ? "narrower"
+          : (!esrsOnly.length && fwOnly.length)  ? "broader" : "partial";
+  return {module:modId, instrument:instId, computed:r, esrsOnly, fwOnly,
+          matched:[...matched], esrsTotal:esrsItems.length, fwTotal:instItems.length};
+}
+
+function computeRelation(modId){
+  const esrsItems = ELEMENTS[modId].items.map(x=>x[0]);
+  const cw = CROSSWALK[modId] || {};
+  const matchedEsrs = new Set();
+  Object.values(cw).forEach(arr=>arr.forEach(x=>matchedEsrs.add(x)));
+  const esrsOnly = esrsItems.filter(x=>!matchedEsrs.has(x));
+  const fwOnly   = EUDR_ELEMENTS.map(x=>x[0]).filter(x=>!cw[x] || !cw[x].length);
+  const r = (!esrsOnly.length && !fwOnly.length) ? "coext"
+          : (esrsOnly.length && !fwOnly.length)  ? "narrower"
+          : (!esrsOnly.length && fwOnly.length)  ? "broader"
+          : "partial";
+  return {module:modId, computed:r, esrsOnly, fwOnly,
+          matched:[...matchedEsrs],
+          esrsTotal:esrsItems.length, fwTotal:EUDR_ELEMENTS.length};
+}
+
+// ======================================================================
+// RELATION REVIEW — the pass-E result, applied as a flag rather than an edit.
+//
+// Four pairs were computed from element membership (ESRS E4 and S3 against
+// the EUDR; E2 against BImSchG/PRTR; E3 against the WHG). All four were
+// asserted "narrower" and all four computed "partial", because each
+// instrument imposes at least one obligation with no ESRS counterpart —
+// a permit, a register entry, a statement filed with an authority, a
+// commodity scope, an officer appointment.
+//
+// "Narrower" asserts a subset. An instrument carrying its own filing or
+// permitting duty cannot be a subset of an ESRS disclosure module, because
+// ESRS never asks for that filing.
+//
+// This is a flag, not a rewrite. Each row still needs its own element
+// decomposition to be corrected, and 4 of 325 have one. Rewriting the rest
+// on a rule would repeat the original error: asserting without evidence.
+// ======================================================================
+const RELATION_REVIEW_RE = /\bregister|\bregistr|statement|declaration|filing|notif|submit|permit|consent|authoris|licence|license/i;
+function relationReview(r){
+  if(r.scopeRel!=="narrower") return null;
+  if(!RELATION_REVIEW_RE.test(`${r.threshold} ${r.submitted} ${r.rel}`)) return null;
+  return "Asserted narrower. This instrument's own text describes a permit, register, declaration or filing that ESRS does not require, "
+       + "which is the feature that made all four element-level computations come out partial rather than narrower. "
+       + "Candidate for re-computation; not changed without its own element decomposition.";
+}
+const ELEMENT_COMPUTED = [
+  {pair:"ESRS E4 × EUDR", asserted:"narrower", computed:"partial"},
+  {pair:"ESRS S3 × EUDR", asserted:"narrower", computed:"partial"},
+  {pair:"ESRS E2 × BImSchG / PRTR", asserted:"narrower", computed:"partial"},
+  {pair:"ESRS E3 × WHG", asserted:"narrower", computed:"partial"}
+];
+
+
+// ======================================================================
+// V1.2 — RELATION CONSISTENCY
+//
+// The four relations are defined by what is left over on each side:
+//   nothing left on either side      -> co-extensive
+//   only ESRS has something left     -> narrower
+//   only the instrument has          -> broader
+//   both have                        -> partial
+//
+// Every row already records those leftovers in its own esrsOnly and fwOnly
+// fields. In 94 rows the asserted relation contradicted them: the row said
+// "narrower" (a subset) while its own fwOnly field listed requirements ESRS
+// does not ask for, or said "broader" while its esrsOnly field was not empty.
+//
+// This pass recomputes the relation from the row's own two fields. It adds
+// no new judgement: the evidence is text the row already carried. The
+// asserted value is kept in scopeRelAsserted and shown beside the corrected
+// one. A row is left alone where a field is an open question rather than a
+// statement, and where a human reading says the text is not an addition.
+// ======================================================================
+const REL_SIDE_EMPTY = /^\s*(none|n\/a|not applicable|nothing)\b/i;
+const REL_SIDE_OPEN  = /^\s*(open question|unknown|possible|none binding)\b/i;
+const REL_FIX_SKIP = {
+  at_hschg: "fwOnly describes a narrower material scope than the German act, which is a restriction, not a requirement ESRS lacks."
+};
+function relFromFields(r){
+  if(REL_SIDE_OPEN.test(r.esrsOnly||"") || REL_SIDE_OPEN.test(r.fwOnly||"")) return null;
+  const eo = !REL_SIDE_EMPTY.test(r.esrsOnly||""), fo = !REL_SIDE_EMPTY.test(r.fwOnly||"");
+  return (eo&&fo) ? "partial" : eo ? "narrower" : fo ? "broader" : "coext";
+}
+const REL_CORRECTED = [];
+rows.forEach(r=>{
+  if(REL_FIX_SKIP[r.fw]) return;
+  const c = relFromFields(r);
+  if(!c || c===r.scopeRel) return;
+  r.scopeRelAsserted = r.scopeRel;
+  r.scopeRel = c;
+  REL_CORRECTED.push({fw:r.fw, esrs:r.esrs, asserted:r.scopeRelAsserted, corrected:c});
+});
+const REL_WORD = {narrower:"narrower", broader:"broader", partial:"partial overlap", coext:"co-extensive"};
+function relCorrectionNote(r){
+  if(!r.scopeRelAsserted) return null;
+  return r.scopeRelAsserted==="narrower"
+    ? `Asserted narrower, corrected to ${REL_WORD[r.scopeRel]}. Narrower means a subset, with nothing on the instrument's side that ESRS lacks. This row's own framework-only field lists such requirements, so the two cannot both hold. Corrected from the row's own fields, not from an element-by-element decomposition.`
+    : `Asserted ${REL_WORD[r.scopeRelAsserted]}, corrected to ${REL_WORD[r.scopeRel]}. This row's own ESRS-only and framework-only fields both list requirements the other side lacks, which is the definition of partial overlap. Corrected from the row's own fields, not from an element-by-element decomposition.`;
+}
+
+// ======================================================================
+// V1.2 — THE TEN REMAINING SINGLE-NODE AXES, broken into their own articles.
+//
+// Each module is one obligation with its article reference. Every ESRS bridge
+// is a reasoned reading; no official mapping exists for any of them. The
+// modules of each axis together bridge to exactly the ESRS modules that
+// instrument's leg-A rows already reach, so the two layers stay reconciled.
+// Where an obligation plausibly reaches a module with no leg-A row, it is
+// left unbridged and the question is stated in the note rather than asserted.
+// Article numbers for the IEPR, the PPWR and IED Art. 14a/27d were checked
+// against EUR-Lex and Commission pages on 7 Dec 2026; the rest are from the
+// instruments' known structure and are not yet re-verified.
+// ======================================================================
+(function(){
+  const R = " ESRS bridge is a reasoned reading of the obligation against the module; no official mapping exists.";
+  const S = (id, label, full, bridge, url, mods) => {
+    SPINES[id] = {label, full, bridge, bridgeUrl:url, self:[id], modules:mods};
+    if(typeof SPINE_ORDER!=="undefined" && !SPINE_ORDER.includes(id)) SPINE_ORDER.push(id);
+  };
+  const m = (id, code, name, pillar, esrs, note) => ({id, code, name, pillar, esrs, v:"reasoned", n:note+R});
+  const x = (id, code, name, pillar, note) => ({id, code, name, pillar, esrs:[], v:"not-covered", n:note});
+  const q = (id, code, name, pillar, note) => ({id, code, name, pillar, esrs:[], v:"reasoned", n:note});
+
+  S("ets","EU ETS obligations","Directive 2003/87/EC establishing the EU Emissions Trading System.",
+    "Organised by the operator's permit, monitoring, verification and surrender duties.",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0087",[
+    x("ets_permit","Art. 4-6","Greenhouse gas emissions permit","Permit","Arts. 4-6 require a permit before an Annex I activity is carried out. A permit is held, not disclosed: no ESRS module asks for it."),
+    m("ets_alloc","Art. 10a-10b","Free allocation and its conditions","Allocation",["e1"],"Arts. 10a-10b govern free allocation, including the conditions tied to energy-audit measures and climate-neutrality plans."),
+    m("ets_mrv","Art. 14","Monitoring and annual emissions report","Monitoring and reporting",["e1"],"Art. 14 and the Monitoring and Reporting Regulation require an annual report of verified installation emissions."),
+    m("ets_verif","Art. 15","Verification of the emissions report","Monitoring and reporting",["e1"],"Art. 15 requires the report to be verified by an accredited verifier."),
+    m("ets_surr","Art. 12(3)","Surrender of allowances","Compliance",["e1"],"Art. 12(3) requires allowances equal to verified emissions to be surrendered each year.")
+  ]);
+
+  S("ied","IED obligations","Directive 2010/75/EU on industrial emissions, as amended by Directive (EU) 2024/1785.",
+    "Organised by the permit, its conditions, monitoring, the management system and site closure.",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32010L0075",[
+    x("ied_permit","Art. 4-5","Permit to operate","Permit","Arts. 4-5 require a permit before an Annex I installation operates. A permit is held, not disclosed: no ESRS module asks for it."),
+    m("ied_elv","Art. 14-15","Permit conditions, emission limit values and BAT","Permit conditions",["e2","e3"],"Arts. 14-15 set emission limit values for air and water on the basis of BAT conclusions."),
+    m("ied_mon","Art. 14(1), 16","Monitoring and annual compliance reporting","Monitoring",["e2","e3"],"Arts. 14(1) and 16 require emissions monitoring and regular reporting of the results to the competent authority."),
+    m("ied_ems","Art. 14a","Environmental management system","Management",["e2","e3"],"Art. 14a, inserted by Directive (EU) 2024/1785, requires an environmental management system per installation by 1 July 2027. A simplification proposal affecting it was under negotiation in 2026; check its current form."),
+    q("ied_transf","Art. 27d","Transformation plan","Management","Art. 27d requires an indicative transformation plan towards a clean, circular and climate-neutral industry within the management system. Open question: this points to E1 and E5 transition planning, but no leg-A row connects the IED to either, so it is left unbridged rather than asserted."),
+    m("ied_close","Art. 22","Site closure and baseline report","Closure",["e2"],"Art. 22 requires a baseline report on soil and groundwater contamination and remediation on closure.")
+  ]);
+
+  S("iepr","IEPR reporting duties","Regulation (EU) 2024/1244 on reporting of environmental data from industrial installations, replacing the E-PRTR.",
+    "Organised by the five categories of data an operator reports under Art. 6(1).",
+    "https://eur-lex.europa.eu/eli/reg/2024/1244/oj",[
+    m("iepr_rel","Art. 6(1)(a)","Releases of pollutants to air, water and land","Operator reporting",["e2"],"Art. 6(1)(a) covers releases of the Annex II pollutants."),
+    q("iepr_waste","Art. 6(1)(b)","Off-site transfers of waste","Operator reporting","Art. 6(1)(b) covers off-site transfers of waste. Open question already in the coverage review: this points to E5 alongside E2, but no leg-A row exists, so it is left unbridged."),
+    m("iepr_ww","Art. 6(1)(c)","Off-site transfers of pollutants in waste water","Operator reporting",["e2"],"Art. 6(1)(c) covers pollutants in waste water sent off-site for treatment."),
+    q("iepr_res","Art. 6(1)(d)","Use of water, energy and relevant raw materials","Operator reporting","Art. 6(1)(d) covers resource use. Open question: this points to E3, E1 energy and E5, but no leg-A row exists, so it is left unbridged."),
+    x("iepr_ctx","Art. 6(1)(e)","Contextual information","Operator reporting","Art. 6(1)(e) covers contextual information used to interpret the reported data. No ESRS module asks for it per installation.")
+  ]);
+
+  S("ppwr","PPWR obligations","Regulation (EU) 2025/40 on packaging and packaging waste.",
+    "Organised by the sustainability requirements for packaging, labelling, re-use and producer responsibility.",
+    "https://eur-lex.europa.eu/eli/reg/2025/40/oj/eng",[
+    q("ppwr_subst","Art. 5","Requirements for substances in packaging","Sustainability requirements","Art. 5 restricts substances of concern in packaging. Open question: this points to E2, but no leg-A row connects the PPWR to E2, so it is left unbridged."),
+    m("ppwr_recyc","Art. 6","Recyclable packaging","Sustainability requirements",["e5"],"Art. 6 requires all packaging to be recyclable, graded by recyclability performance."),
+    m("ppwr_rc","Art. 7","Minimum recycled content in plastic packaging","Sustainability requirements",["e5"],"Art. 7 sets minimum recycled-content shares for plastic packaging."),
+    m("ppwr_min","Art. 10","Packaging minimisation","Sustainability requirements",["e5"],"Art. 10 requires weight and volume to be reduced to the minimum necessary."),
+    m("ppwr_label","Art. 12","Labelling of packaging","Information",["s4"],"Art. 12 requires harmonised consumer-facing labels on material composition and sorting."),
+    m("ppwr_reuse","Art. 29","Re-use targets","Re-use",["e5"],"Art. 29 sets re-use targets for transport, sales and beverage packaging."),
+    m("ppwr_epr","Art. 44-45","Register of producers and extended producer responsibility","Producer responsibility",["e5"],"Art. 44 requires registration in each Member State's producer register with reporting of packaging placed on the market; Art. 45 sets extended producer responsibility.")
+  ]);
+
+  S("paytransparency","Pay Transparency obligations","Directive (EU) 2023/970 on pay transparency.",
+    "Organised by the hiring, information, reporting and assessment duties.",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023L0970",[
+    x("pt_hire","Art. 5","Pay transparency before employment","Hiring","Art. 5 requires the pay range to be given to applicants and bans salary-history questions. ESRS S1 does not ask for it."),
+    m("pt_set","Art. 6","Transparency of pay setting and progression","Information",["s1"],"Art. 6 requires the criteria for pay, pay levels and progression to be accessible to workers."),
+    x("pt_info","Art. 7","Workers' right to information","Information","Art. 7 gives each worker a right to pay-level information by sex for comparable work. It is an individual right, not a disclosure ESRS S1 carries."),
+    m("pt_rep","Art. 9","Reporting on the gender pay gap","Reporting",["s1"],"Art. 9 requires the gender pay gap to be reported to the monitoring body, at a frequency set by headcount."),
+    x("pt_jpa","Art. 10","Joint pay assessment","Assessment","Art. 10 requires a joint pay assessment where an unexplained gap of 5% or more is not remedied. ESRS S1 has no counterpart duty.")
+  ]);
+
+  S("whistleblower","Whistleblower Directive obligations","Directive (EU) 2019/1937 on the protection of persons who report breaches of Union law.",
+    "Organised by material scope, the internal and external channels and the protections.",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L1937",[
+    m("wb_scope","Art. 2","Material scope, incl. consumer protection and product safety","Scope",["s4"],"Art. 2 and the Annex list the areas of Union law covered, among them consumer protection and product safety."),
+    m("wb_int","Art. 8-9","Internal reporting channels and follow-up","Channels",["g1"],"Arts. 8-9 require entities with 50 or more workers to run an internal channel with set acknowledgement and feedback deadlines."),
+    x("wb_ext","Art. 10-13","External reporting to competent authorities","Channels","Arts. 10-13 bind the Member State authorities that receive external reports, not the reporting undertaking."),
+    m("wb_conf","Art. 16","Duty of confidentiality","Protection",["g1"],"Art. 16 protects the identity of the reporting person."),
+    m("wb_ret","Art. 19-21","Prohibition of retaliation and protection measures","Protection",["g1"],"Arts. 19-21 prohibit retaliation and set the protection measures.")
+  ]);
+
+  S("crrpillar3","CRR Pillar 3 ESG disclosures","Regulation (EU) No 575/2013, Art. 449a, with the ESG disclosure templates of the implementing technical standards.",
+    "Organised by the qualitative tables and quantitative templates a bank publishes. Template numbering follows the ESG disclosure standards; check it against Implementing Regulation (EU) 2024/3172.",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R0575",[
+    m("p3_qual","Tables 1-3","Qualitative information on environmental, social and governance risk","Qualitative",["esrs2"],"Three tables on how the bank's strategy, governance and risk management address ESG risk."),
+    m("p3_t1","Template 1","Banking book transition risk: exposures by sector, emissions and maturity","Transition risk",["esrs2","e1"],"Exposures to counterparties by sector with their financed emissions."),
+    m("p3_t2","Template 2","Loans secured on immovable property: energy efficiency of collateral","Transition risk",["e1"],"Exposures by energy-performance band of the collateral."),
+    m("p3_t3","Template 3","Alignment metrics","Transition risk",["e1"],"Sector alignment of the portfolio against a decarbonisation pathway."),
+    m("p3_t5","Template 5","Exposures subject to physical risk","Physical risk",["e1"],"Exposures by geography and sector exposed to chronic and acute climate hazards."),
+    x("p3_gar","Templates 6-9","Green asset ratio and banking book taxonomy alignment ratio","Taxonomy alignment","These templates rest on counterparties' EU Taxonomy Art. 8 KPIs, not on an ESRS module.")
+  ]);
+
+  S("benchreg","Benchmark Regulation ESG and climate duties","Regulation (EU) 2016/1011 with Delegated Regulations (EU) 2020/1816 and 2020/1818.",
+    "Organised by the administrator's ESG disclosures and the minimum standards for climate benchmarks.",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R1011",[
+    m("br_meth","Art. 13(1)(d)","Methodology: how ESG factors are reflected","ESG disclosure",["esrs2"],"Art. 13(1)(d) requires an explanation of how the methodology reflects ESG factors."),
+    m("br_stmt","Art. 27(2a) + DR 2020/1816","Benchmark statement: ESG factors","ESG disclosure",["esrs2","e1","s1","s2","s3","s4","g1"],"Art. 27(2a) and Annex II of Delegated Regulation (EU) 2020/1816 list the environmental, social and governance factors to be published, drawn from constituents' own disclosures."),
+    m("br_tgt","DR 2020/1818 Art. 6","Constituents setting GHG reduction targets","Climate benchmarks",["e1"],"Art. 6 lets administrators weight up constituents that publish emission-reduction targets."),
+    m("br_traj","DR 2020/1818 Art. 7","Decarbonisation trajectory","Climate benchmarks",["e1"],"Art. 7 sets the year-on-year decarbonisation trajectory of a climate benchmark."),
+    m("br_excl","DR 2020/1818 Art. 12","Exclusions for Paris-aligned benchmarks","Climate benchmarks",["esrs2"],"Art. 12 excludes constituents by involvement in controversial weapons, tobacco and fossil-fuel activities and by breaches of international norms.")
+  ]);
+
+  S("climatelaw","European Climate Law provisions","Regulation (EU) 2021/1119 establishing the framework for achieving climate neutrality.",
+    "Organised by the Union objective, the intermediate targets, adaptation and the review machinery. It binds the Union and Member States, not companies.",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R1119",[
+    m("cl_obj","Art. 2","Climate-neutrality objective for 2050","Objective",["e1"],"Art. 2(1) sets the Union-wide objective that E1 transition plans are read against."),
+    m("cl_tgt","Art. 4","Intermediate Union climate targets","Objective",["e1"],"Art. 4 sets the 2030 target and the process for the 2040 target."),
+    m("cl_adapt","Art. 5","Adaptation to climate change","Adaptation",["e1"],"Art. 5 requires continuous progress on adaptation by the Union and Member States."),
+    x("cl_gov","Art. 3, 6-8","Scientific advisory board and assessment of progress","Review","These articles bind the Union institutions and Member States only.")
+  ]);
+
+  S("sbti","SBTi Net-Zero Standard requirements","Science Based Targets initiative, Corporate Net-Zero Standard.",
+    "Organised by the standard's target types. A revised version of the standard has been in development; check which version applies.",
+    "https://sciencebasedtargets.org/net-zero",[
+    m("sbti_nt","Near-term","Near-term science-based targets","Targets",["e1"],"Targets for 5 to 10 years covering Scopes 1, 2 and, above a threshold, 3."),
+    m("sbti_lt","Long-term","Long-term science-based targets","Targets",["e1"],"Deep reductions by 2050 at the latest."),
+    m("sbti_neu","Neutralisation","Neutralisation of residual emissions","Residual emissions",["e1"],"Permanent removals to counterbalance residual emissions at net zero."),
+    m("sbti_bvcm","BVCM","Beyond value chain mitigation","Residual emissions",["e1"],"Recommended, not required: mitigation outside the value chain during the transition."),
+    q("sbti_flag","FLAG","Forest, land and agriculture targets","Targets","Separate targets for land-related emissions. Open question already in the coverage review: this points to E4 as well as E1, but no leg-A row exists, so it is left unbridged.")
+  ]);
+})();
+const BUILD = {version:"V1.2", date:"7 Dec 2026"};
 
 
 // ======================================================================
@@ -3757,7 +4374,10 @@ function drawLines(){
     p.setAttribute("d",`M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
     p.setAttribute("fill","none"); p.setAttribute("stroke",colorFor(frameworks[c.fw].j));
     p.setAttribute("stroke-opacity", anySel ? (on?0.85:0.045) : 0.26);
-    p.setAttribute("stroke-width", on?2:1.1);
+    // On a derived axis the line is no longer binary: its weight carries the
+    // share of the axis module's ESRS span that this instrument reaches.
+    const lrW = derivedSpine() ? lineRel(c) : null, covW = lrW ? lrW.cov : 1;
+    p.setAttribute("stroke-width", derivedSpine() ? (on ? 1.2+1.8*covW : 0.6+1.1*covW) : (on?2:1.1));
     if(connStatus(c)==="pend") p.setAttribute("stroke-dasharray","5,4"); else if(connStatus(c)==="vol") p.setAttribute("stroke-dasharray","1,4");
     svg.appendChild(p);
     // The badge states how this instrument compares with the module the line
@@ -3774,7 +4394,7 @@ function drawLines(){
     const spanTxt = lr.A.map(x=>modOf(x).code).join(", ");
     let tip = `${frameworks[c.fw].name} is ${WORD[lr.r]} ${axisMod.code}`
       + (lr.derived
-          ? ` \u2014 derived. ${axisMod.code} spans ${spanTxt}; this instrument reaches ${lr.have.length===lr.A.length?"all of it":haveTxt}.`
+          ? ` \u2014 derived. ${axisMod.code} spans ${spanTxt}; this instrument reaches ${lr.have.length===lr.A.length?"all of it":haveTxt} (${lr.have.length} of ${lr.A.length} ESRS modules).`
           : ` \u2014 authored relation (${lr.conf==="high"?"official mapping or incorporated by reference":"reasoned"}).`);
     if(state.bridgeMode==="lines" && lr.derived){
       // Keep the label narrow enough to sit inside the gutter — a long "via A+B+C"
@@ -3922,7 +4542,7 @@ function lineRel(c){
   const r = (less&&more) ? "partial" : less ? "narrower" : more ? "broader"
           : rels.includes("partial") ? "partial" : "coext";
   return {r, conf: parts.every(p=>p.r.scopeConf==="high") ? "high" : "moderate",
-          derived: derivedSpine(), have, A};
+          derived: derivedSpine(), have, A, cov: have.length/A.length};
 }
 function bridgeTags(c){
   // Cards carry the ESRS bridge only. The scope verdict belongs on the line,
@@ -4001,6 +4621,13 @@ function scopeBlock(r){
   const unc = UNCERTAIN[r.fw]
     ? `<div class="field" style="border-left:3px solid var(--amber-ink);padding-left:9px"><b style="color:var(--amber-ink)">Known uncertainty</b><span><b>${esc(UNCERTAIN[r.fw].issue)}</b><br>${esc(UNCERTAIN[r.fw].detail)}<br>${UNCERTAIN[r.fw].sources.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} \u2197</a>`).join("<br>")}</span></div>`
     : "";
+  const cv = coverageOf(r.fw);
+  const cov = cv.v==="multi" ? "" :
+    `<div class="field"><b>ESRS coverage</b><span>${esc(COVERAGE_LABEL[cv.v])}${cv.v==="review"?` <b>Open question:</b> ${esc(cv.q)}`:""}</span></div>`;
+  const rcn = relCorrectionNote(r);
+  const rcBlock = rcn ? `<div class="field" style="border-left:3px solid var(--amber-ink);padding-left:9px"><b style="color:var(--amber-ink)">Relation corrected</b><span>${esc(rcn)}</span></div>` : "";
+  const rr = relationReview(r);
+  const rrBlock = rr ? `<div class="field" style="border-left:3px solid var(--out);padding-left:9px"><b style="color:var(--out)">Relation under review</b><span>${esc(rr)}</span></div>` : "";
   const ver = VERIFIED[r.fw]
     ? `<div class="field"><b>Fact verification</b><span>Re-checked against a primary or competent-authority source on ${esc(VERIFIED[r.fw].on)} — <a href="${esc(VERIFIED[r.fw].url)}" target="_blank" rel="noopener">source \u2197</a>.</span></div>`
     : `<div class="field"><b>Fact verification</b><span><b>Not re-verified.</b> This instrument carries the 20 September 2026 snapshot and was not re-checked against a source. Confirm against the applicable law before relying on it.</span></div>`;
@@ -4009,7 +4636,7 @@ function scopeBlock(r){
     <div class="field"><b>ESRS-only</b><span>${r.esrsOnly}</span></div>
     <div class="field"><b>Framework-only (additionality)</b><span>${r.fwOnly}</span></div>
     <div class="field"><b>Scope-comparison source</b><span>${r.scopeCiteUrl?`<a href="${r.scopeCiteUrl}" target="_blank" rel="noopener">${r.scopeCiteLabel} \u2197</a>`:r.scopeCiteLabel}</span></div>
-    ${vintage}${drRef}${unc}${ver}`;
+    ${vintage}${drRef}${cov}${rcBlock}${rrBlock}${unc}${ver}`;
 }
 
 const coreFields = r => `<div class="field"><b>Threshold</b><span>${r.threshold}</span></div>
@@ -4190,7 +4817,7 @@ function renderTable(){
         const lr=x.lr, SYM={narrower:"\u2286 narrower than",broader:"\u2287 broader than",partial:"\u2248 partially overlaps",coext:"= co-extensive with"};
         const am=moduleOf(x.sm);
         const bm=(spineDef().modules||[]).find(z=>z.id===x.sm)||{};
-        return `<td>${lr?`${SYM[lr.r]} ${esc(am.code)}<br><span class="stpill" style="background:var(--amber)">DERIVED</span>`:"—"}</td>`
+        return `<td>${lr?`${SYM[lr.r]} ${esc(am.code)}<br><span class="stpill" style="background:var(--amber)">DERIVED</span>${lr.A.length>1?`<br><span style="color:var(--muted);font-size:11px;">reaches ${lr.have.length} of ${lr.A.length} ESRS modules it spans</span>`:""}`:"—"}</td>`
           +`<td><b>${esc(bm.v||"—")}</b><br><span style="color:var(--muted);font-size:11px;">${esc((bm.n||"").slice(0,150))}</span></td>`
           +`<td class="code">${via?esc(via.code):"—"}<br><span style="font-weight:400;font-family:var(--sans);color:var(--muted);font-size:11px;">${via?esc(via.name):""}</span></td>`;
       })():""}
@@ -4200,7 +4827,7 @@ function renderTable(){
       <td class="status"><span class="st-${r.status}">${stL}</span></td>
       <td>${esc(appSummary(x.fw))}${ev?`<br><span style="font-family:var(--mono);font-size:10px;color:var(--muted)">Your entity: ${esc(ev.why)}</span>`:""}</td>
       <td>${r.threshold}</td><td>${r.reason}</td><td>${r.submitted}</td><td>${r.rel}</td>
-      <td>${scopeSymbols[r.scopeRel]}<br><span class="stpill" style="background:${r.scopeConf==="high"?"#5B6570":"var(--amber)"}">${r.scopeConf==="high"?"OFFICIAL":"REASONED"}</span></td>
+      <td>${scopeSymbols[r.scopeRel]}<br><span class="stpill" style="background:${r.scopeConf==="high"?"#5B6570":"var(--amber)"}">${r.scopeConf==="high"?"OFFICIAL":"REASONED"}</span>${r.scopeRelAsserted?`<br><span class="stpill" style="background:var(--amber)" title="${esc(relCorrectionNote(r))}">CORRECTED · WAS ${r.scopeRelAsserted.toUpperCase()}</span>`:""}</td>
       <td><b>Shared:</b> ${r.shared}<br><b>ESRS-only:</b> ${r.esrsOnly}<br><b>Framework-only:</b> ${r.fwOnly}${r.vintage==="set1"?`<br><span class="stpill" style="background:var(--amber)">ESRS SET 1</span>${PHASEIN[r.esrs]?` <span class="stpill" style="background:var(--grey-tag)" title="${esc(PHASEIN[r.esrs])}">PHASE-IN</span>`:""}${hasDrRef(r)?` <span class="stpill" style="background:var(--out)" title="Cites a disclosure requirement using Set 1 numbering; some DRs were renumbered.">SET 1 DR REF</span>`:""}`:""}</td>
       <td>${r.scopeCiteUrl?`<a href="${r.scopeCiteUrl}" target="_blank" rel="noopener">${r.scopeCiteLabel} ↗</a>`:r.scopeCiteLabel}</td></tr>`;
   }).join("");
@@ -4228,16 +4855,22 @@ function exportTable(){
     const m=moduleOf(x.sm), f=frameworks[x.fw], mt=fwMeta[x.fw], r=x.r, lr=x.lr;
     return {axis:spineDef().label, axis_module:m.code, axis_module_name:m.name,
       instrument_vs_axis_module: lr?lr.r:"", relation_basis: lr?(lr.derived?"derived":"authored"):"",
+      esrs_modules_spanned: lr?lr.A.length:"", esrs_modules_reached: lr?lr.have.length:"", coverage_share: lr?lr.cov.toFixed(2):"",
       bridged_via_esrs: x.via?modOf(x.via).code:"",
       instrument:f.name, instrument_full:f.full, jurisdiction:JUR[f.j].name,
       level: mt.level==="sub"?("sub-national — "+(mt.region||"")):"national/EU/global",
       topic_slot:slotName(mt.slot), status:r.status, applies_to:appSummary(x.fw),
       threshold:r.threshold, reason:r.reason, submitted_to:r.submitted, relationship_to_esrs:r.rel,
-      esrs_scope_relation:r.scopeRel, esrs_scope_confidence:r.scopeConf,
+      esrs_scope_relation:r.scopeRel, esrs_scope_relation_asserted:r.scopeRelAsserted||r.scopeRel,
+      esrs_scope_relation_basis:r.scopeRelAsserted?"corrected from the row's own ESRS-only and framework-only fields":"as asserted",
+      esrs_scope_confidence:r.scopeConf,
       shared:r.shared, esrs_only:r.esrsOnly, framework_only:r.fwOnly,
       datapoint_vintage: r.vintage==="set1" ? "ESRS Set 1 (2023/2772)" : "authored 2026",
       esrs2026_phase_in: PHASEIN[r.esrs] || "none",
       fact_verification: VERIFIED[x.fw] ? `re-checked ${VERIFIED[x.fw].on}` : "not re-verified — 20 Sep 2026 snapshot",
+      esrs_coverage: coverageOf(x.fw).v,
+      relation_under_review: relationReview(x.r) ? "yes — asserted narrower, instrument has its own filing or permit duty" : "no",
+      esrs_coverage_question: coverageOf(x.fw).q || "",
       known_uncertainty: UNCERTAIN[x.fw] ? UNCERTAIN[x.fw].issue : "none recorded",
       cites_set1_dr_numbering: (r.vintage==="set1" && hasDrRef(r)) ? "yes — check DR numbers against the revised standard" : "no",
       citation:r.scopeCiteLabel, citation_url:r.scopeCiteUrl||""};
@@ -4246,7 +4879,8 @@ function exportTable(){
 }
 function exportDatabase(){
   const legA=rows.map(r=>({esrs:modOf(r.esrs).code, instrument:r.fw, instrument_name:frameworks[r.fw].name,
-    jurisdiction:frameworks[r.fw].j, status:r.status, scope_relation:r.scopeRel, confidence:r.scopeConf,
+    jurisdiction:frameworks[r.fw].j, status:r.status, scope_relation:r.scopeRel, scope_relation_asserted:r.scopeRelAsserted||r.scopeRel,
+    relation_corrected:r.scopeRelAsserted?"yes":"no", relation_under_review:relationReview(r)?"yes":"no", confidence:r.scopeConf,
     vintage:r.vintage==="set1"?"ESRS Set 1":"authored 2026", citation:r.scopeCiteLabel, url:r.scopeCiteUrl||""}));
   const legB=[]; Object.entries(SPINES).forEach(([sid,s])=>{ if(sid==="esrs") return;
     (s.modules||[]).forEach(m=>legB.push({axis:sid, axis_label:s.label, module_id:m.id, module_code:m.code,
@@ -4258,10 +4892,14 @@ function exportDatabase(){
       const lr=lineRel(c); if(!lr) return;
       lines.push({axis:sid, axis_module_id:m.id, axis_module:m.code, instrument:c.fw,
         spans:lr.A.map(x=>modOf(x).code).join(" "), covers:lr.have.map(x=>modOf(x).code).join(" "),
-        relation:lr.r, basis:lr.derived?"derived":"authored", confidence:lr.conf});});});
+        relation:lr.r, basis:lr.derived?"derived":"authored", confidence:lr.conf,
+        esrs_modules_spanned:lr.A.length, esrs_modules_reached:lr.have.length, coverage_share:+lr.cov.toFixed(2)});});});
   state.spine=prev; CONNKEY=null;
   const hints=Object.entries(HINTS).map(([k,h])=>({instrument:k, divisions:h.divs.join(" "), status:h.v, basis:h.src, source:h.url}));
-  download("lattice_database.json", JSON.stringify({generated:new Date().toISOString(),
+  download("lattice_database.json", JSON.stringify({generated:new Date().toISOString(), build:BUILD,
+    counts:{legA:legA.length, legB:legB.length, lines:lines.length, instruments:Object.keys(frameworks).length, axes:Object.keys(SPINES).length,
+      relationsCorrected:REL_CORRECTED.length, relationsUnderReview:rows.filter(r=>relationReview(r)).length},
+    relationCorrections:REL_CORRECTED,
     derivationRule:"Line relation = instrument vs axis module, derived from leg A within the ESRS modules that axis module spans. less = coverage incomplete or any constituent narrower; more = any constituent broader; both -> partial. Back-tested: reproduces all authored relations on the ESRS axis.",
     legA, legB, lines, naceHints:hints}, null, 1), "application/json");
 }
@@ -4306,6 +4944,7 @@ function buildInstrumentSpines(){
     const f=frameworks[fwId];
     if(f.j!=="EU" && f.j!=="GL") return;
     if(SPINES[fwId] || covered.has(fwId)) return;  // already a curated, richer axis
+    if(NOT_AN_AXIS.has(fwId)) return;              // see data_kinds.js for why
     const codes=[...new Set(rows.filter(r=>r.fw===fwId).map(r=>r.esrs))];
     if(!codes.length) return;
     SPINES[fwId] = {
